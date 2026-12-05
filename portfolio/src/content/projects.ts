@@ -4,8 +4,13 @@ import data from "./projects.json";
 /** Order here = order on the site. */
 export const PROJECTS = data as Project[];
 
-/** Projects that have a full case study (the home "Selected work" story). */
-export const CASE_STUDIES: Project[] = PROJECTS.filter((p) => p.study);
+/** How many case studies the home "Selected work" story tells; the rest are
+    on /work. The story pins one project per scroll step, so keep it short. */
+const HOME_STORY_COUNT = 5;
+
+/** Projects that have a full case study, in site order — the first
+    HOME_STORY_COUNT make up the home "Selected work" story. */
+export const CASE_STUDIES: Project[] = PROJECTS.filter((p) => p.study).slice(0, HOME_STORY_COUNT);
 
 /** Every project that gets its own /work/<slug> page. NDA projects are left
     out: their card stays behind the password gate instead. */
