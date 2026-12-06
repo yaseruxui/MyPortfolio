@@ -297,7 +297,8 @@ html[lang="ar"] main.work .section-title { font-size: clamp(38px, 5.4vw, 78px); 
 }
 /* long titles must not widen their column on narrow screens */
 .project__info h3 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.project__media { aspect-ratio: 16 / 10; border-radius: 22px; }
+/* 16:9 = the Figma showcase slides, so covers keep their own side margins */
+.project__media { aspect-ratio: 16 / 9; border-radius: 22px; }
 .project__media img { filter: none; }
 /* roomier layout: a 4th column on wide screens for maximum density */
 @media (min-width: 1500px) { .work__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
