@@ -1,5 +1,406 @@
 [
   {
+    "slug": "sekaa-app",
+    "type": "app",
+    "title": "Sekaa",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/sekaa-app/01.webp",
+      "thumb": "images/work/covers/sekaa-app.webp",
+      "gallery": [
+        "images/work/sekaa-app/02.webp",
+        "images/work/sekaa-app/03.webp",
+        "images/work/sekaa-app/04.webp",
+        "images/work/sekaa-app/05.webp",
+        "images/work/sekaa-app/06.webp",
+        "images/work/sekaa-app/07.webp",
+        "images/work/sekaa-app/08.webp",
+        "images/work/sekaa-app/09.webp",
+        "images/work/sekaa-app/10.webp",
+        "images/work/sekaa-app/11.webp",
+        "images/work/sekaa-app/12.webp",
+        "images/work/sekaa-app/13.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "حجز العقارات وتأجير السيارات بتجربة واحدة واضحة.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "سكة منصة كاملة لحجز العقارات وتأجير السيارات في عُمان، مش مجرد تطبيق: تطبيقان للمستأجر والمالك، موقع للحجز والتصفّح، وثلاث لوحات تحكم للمالك والشركات والسيارات. صمّمت تجربة المستخدم والواجهات لأكثر من 250 شاشة، من البحث وحتى تأكيد الحجز في 5 خطوات، مع لوحة تحكم في جيب المالك وتجربة سيارات بنفس الخطوات، وجاهزة للنشر على المتاجر."
+      },
+      "en": {
+        "tagline": "Booking stays and renting cars in one clear experience.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "Sekaa is a full booking platform for properties and car rentals in Oman, not just an app: two mobile apps for renters and owners, a booking website, and three dashboards for owners, companies and car rental. I designed the UX and UI across 250+ screens, from search to a confirmed booking in five steps, an owner dashboard that fits in a pocket, and a car rental flow that reuses the same steps, all ready for the app stores."
+      }
+    },
+    "ar": {
+      "category": "تطبيق موبايل · عقارات وسيارات"
+    },
+    "en": {
+      "category": "Mobile app · Real estate & cars"
+    }
+  },
+  {
+    "slug": "sekaa-website",
+    "type": "web",
+    "title": "Sekaa Platform",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/sekaa-website/01.webp",
+      "thumb": "images/work/covers/sekaa-website.webp",
+      "gallery": [
+        "images/work/sekaa-website/02.webp",
+        "images/work/sekaa-website/03.webp",
+        "images/work/sekaa-website/04.webp",
+        "images/work/sekaa-website/05.webp",
+        "images/work/sekaa-website/06.webp",
+        "images/work/sekaa-website/07.webp",
+        "images/work/sekaa-website/08.webp",
+        "images/work/sekaa-website/09.webp",
+        "images/work/sekaa-website/10.webp",
+        "images/work/sekaa-website/11.webp",
+        "images/work/sekaa-website/12.webp",
+        "images/work/sekaa-website/13.webp",
+        "images/work/sekaa-website/14.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "منصة واحدة، خمس واجهات: موقع حجز ولوحات تحكم للملاك والشركات.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "إعادة تصميم منصة سكة على الويب لتأجير العقارات والسيارات في عُمان: موقع الحجز للمستأجرين، لوحة المالك، لوحة الشركات العقارية، موقع تأجير السيارات، ولوحة شركات التأجير. أكثر من 330 شاشة بالعربي والإنجليزي لثلاثة أنواع مستخدمين، من البحث وتفاصيل العقار ورحلة الحجز، إلى إدارة الحجوزات والمستأجرين والتقييمات والبلاغات والمالية من لوحة واحدة."
+      },
+      "en": {
+        "tagline": "One platform, five interfaces: a booking site plus dashboards for owners and companies.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "A redesign of Sekaa's web platform for renting properties and cars in Oman: the renters' booking site, the owner dashboard, the real estate companies dashboard, the car rental site and the rental companies dashboard. 330+ screens in Arabic and English for three user types, from search, property details and the booking journey, to managing bookings, renters, reviews, reports and finances from one panel."
+      }
+    },
+    "ar": {
+      "category": "منصة ويب · لوحات تحكم"
+    },
+    "en": {
+      "category": "Web platform · Dashboards"
+    }
+  },
+  {
+    "slug": "dhofar-seasons",
+    "type": "app",
+    "title": "Dhofar Seasons",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/dhofar-seasons/01.webp",
+      "thumb": "images/work/covers/dhofar-seasons.webp",
+      "gallery": [
+        "images/work/dhofar-seasons/02.webp",
+        "images/work/dhofar-seasons/03.webp",
+        "images/work/dhofar-seasons/04.webp",
+        "images/work/dhofar-seasons/05.webp",
+        "images/work/dhofar-seasons/06.webp",
+        "images/work/dhofar-seasons/07.webp",
+        "images/work/dhofar-seasons/08.webp",
+        "images/work/dhofar-seasons/09.webp",
+        "images/work/dhofar-seasons/10.webp",
+        "images/work/dhofar-seasons/11.webp",
+        "images/work/dhofar-seasons/12.webp",
+        "images/work/dhofar-seasons/13.webp",
+        "images/work/dhofar-seasons/14.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "دليلك لمواسم ظفار في تطبيق واحد.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "مواسم ظفار منظومة كاملة للموسم السياحي: ثلاثة تطبيقات للزوار والموظفين وأصحاب الألعاب، صفحتا هبوط للموبايل والويب، وشاشات عرض للفعاليات والمواقع. صمّمت أكثر من 350 شاشة تغطي أكثر من 10 أقسام ومسارات، من استكشاف ظفار وحجز التذاكر، إلى مسح التذكرة برمز QR في ثانية لدى الموظف، ومتابعة الألعاب والحجوزات والمدفوعات لأصحاب الألعاب."
+      },
+      "en": {
+        "tagline": "Your guide to the Dhofar seasons, in one app.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "Dhofar Seasons is a complete system for the tourist season: three apps for visitors, staff and ride owners, two landing pages for mobile and web, and TV screens for events and venues. I designed 350+ screens across 10+ sections and flows, from exploring Dhofar and booking tickets, to staff scanning a QR ticket in a second, to ride owners tracking their rides, bookings and payments."
+      }
+    },
+    "ar": {
+      "category": "تطبيق موبايل · سياحة وفعاليات"
+    },
+    "en": {
+      "category": "Mobile app · Tourism & events"
+    }
+  },
+  {
+    "slug": "rokab",
+    "type": "web",
+    "title": "ROKAB",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/rokab/01.webp",
+      "thumb": "images/work/covers/rokab.webp",
+      "gallery": [
+        "images/work/rokab/02.webp",
+        "images/work/rokab/03.webp",
+        "images/work/rokab/04.webp",
+        "images/work/rokab/05.webp",
+        "images/work/rokab/06.webp",
+        "images/work/rokab/07.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "صفحة هبوط لتطبيق تاكسي: أنت وعيلتك بأمان.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "ركاب تطبيق تاكسي، وصمّمت له صفحة هبوط عربية (RTL) تشرح الخدمة بوضوح: خطوات الطلب الثلاث، مميزات التطبيق من رحلة آمنة وتسعير شفاف ودفع إلكتروني ودعم على مدار الساعة، قسم لتسجيل السائقين، والعروض داخل التطبيق، بهوية صفراء جريئة تشبه التاكسي."
+      },
+      "en": {
+        "tagline": "A landing page for a taxi app: you and your family, safe.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "ROKAB is a taxi app, and I designed its Arabic (RTL) landing page to explain the service clearly: the three steps to order a ride, the app's benefits (safe trips, fair pricing, e-payment, 24/7 support), a section for drivers to sign up, and in-app offers, wrapped in a bold taxi-yellow identity."
+      }
+    },
+    "ar": {
+      "category": "صفحة هبوط · تطبيق تاكسي"
+    },
+    "en": {
+      "category": "Landing page · Taxi app"
+    }
+  },
+  {
+    "slug": "mezan",
+    "type": "web",
+    "title": "Mezan",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/mezan/01.webp",
+      "thumb": "images/work/covers/mezan.webp",
+      "gallery": [
+        "images/work/mezan/02.webp",
+        "images/work/mezan/03.webp",
+        "images/work/mezan/04.webp",
+        "images/work/mezan/05.webp",
+        "images/work/mezan/06.webp",
+        "images/work/mezan/07.webp",
+        "images/work/mezan/08.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "شريكك الموثوق لحلول مياه مستدامة.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "ميزان شركة لتحلية ومعالجة المياه في سلطنة عُمان. صمّمت لها صفحة هبوط بطابع هندسي فاخر: هيرو بأرقام الشركة، نبذة عن الرؤية والرسالة، ثلاث خدمات مرقّمة للتحلية والتنقية ومعالجة الصرف، ستة أسباب لاختيار ميزان، ومعرض للمشاريع ثم التواصل، بألوان داكنة وذهبية وخطوط عربية فاصلة."
+      },
+      "en": {
+        "tagline": "Your trusted partner for sustainable water solutions.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "Mezan is a water desalination and treatment company in Oman. I designed its landing page with a premium engineering feel: a hero with the company's numbers, an about section with vision and mission, three numbered services (desalination, purification, wastewater treatment), six reasons to choose Mezan, a projects showcase and a contact section, in deep green-black and gold with refined Arabic type."
+      }
+    },
+    "ar": {
+      "category": "صفحة هبوط · حلول المياه"
+    },
+    "en": {
+      "category": "Landing page · Water solutions"
+    }
+  },
+  {
+    "slug": "apex-hr",
+    "type": "web",
+    "title": "ApexHR",
+    "year": 2026,
+    "images": {
+      "cover": "images/work/apex-hr/01.webp",
+      "thumb": "images/work/covers/apex-hr.webp",
+      "gallery": [
+        "images/work/apex-hr/02.webp",
+        "images/work/apex-hr/03.webp",
+        "images/work/apex-hr/04.webp",
+        "images/work/apex-hr/05.webp",
+        "images/work/apex-hr/06.webp",
+        "images/work/apex-hr/07.webp",
+        "images/work/apex-hr/08.webp",
+        "images/work/apex-hr/09.webp",
+        "images/work/apex-hr/10.webp",
+        "images/work/apex-hr/11.webp",
+        "images/work/apex-hr/12.webp",
+        "images/work/apex-hr/13.webp",
+        "images/work/apex-hr/14.webp",
+        "images/work/apex-hr/15.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "نظام إدارة الموارد البشرية بتصميم جديد كامل.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma · shadcn/ui",
+        "team": "مصمم المشروع",
+        "overview": "ApexHR لوحة تحكم ويب لإدارة الموظفين والحضور والطلبات والرواتب والتوظيف. أعدت تصميمها بالكامل: 45 شاشة ويب في 12 قسمًا، بقالب تنقّل واحد ومكوّنات موحّدة مبنية على shadcn/ui. من تسجيل الدخول واستعادة الحساب، إلى ملف الموظف، الحضور والورديات، الرواتب، التوظيف، مركز التواصل والتقارير."
+      },
+      "en": {
+        "tagline": "A human resources system, completely redesigned.",
+        "role": "UX/UI Designer",
+        "tools": "Figma · shadcn/ui",
+        "team": "Lead designer",
+        "overview": "ApexHR is a web dashboard for managing employees, attendance, requests, payroll and recruitment. I redesigned it end to end: 45 web screens across 12 sections, one navigation shell and a unified component set built on shadcn/ui. It covers sign-in and account recovery, employee profiles, attendance and shifts, payroll, recruitment, a communication hub and reports."
+      }
+    },
+    "ar": {
+      "category": "لوحة تحكم · موارد بشرية"
+    },
+    "en": {
+      "category": "Dashboard · HR system"
+    }
+  },
+  {
+    "slug": "apex-website",
+    "type": "web",
+    "title": "APEX",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/apex-website/01.webp",
+      "thumb": "images/work/covers/apex-website.webp",
+      "gallery": [
+        "images/work/apex-website/02.webp",
+        "images/work/apex-website/03.webp",
+        "images/work/apex-website/04.webp",
+        "images/work/apex-website/05.webp",
+        "images/work/apex-website/06.webp",
+        "images/work/apex-website/07.webp",
+        "images/work/apex-website/08.webp",
+        "images/work/apex-website/09.webp",
+        "images/work/apex-website/10.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "أبكس للحلول الرقمية: من الفكرة إلى المنتج.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "موقع شركة تقنية يعرض خدماتها وأعمالها ووظائفها بتجربة واضحة تقود الزائر من التعرف على الشركة إلى التواصل معها. واجهة عربية (RTL) نظيفة بخلفيات بيضاء وعناوين قوية تقدّم الشركة وفريقها بأسلوب يبني الثقة، مع أكثر من 20 صفحة: الخدمات وصفحات تفاصيلها بنفس البنية، الأعمال، التقنيات، المدونة، الوظائف، ونظام تصميم من ألوان وخطوط."
+      },
+      "en": {
+        "tagline": "APEX IT Solutions: from idea to product.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "A website for a tech company that presents its services, work and careers through a clear journey from getting to know the company to getting in touch. A clean Arabic (RTL) interface with white backgrounds and strong headlines that introduces the company and its team in a way that builds trust, across 20+ pages: services and service detail pages on one shared structure, portfolio, tech stack, blog, careers, and a design system of colors and type."
+      }
+    },
+    "ar": {
+      "category": "موقع إلكتروني · شركة تقنية"
+    },
+    "en": {
+      "category": "Website · Tech company"
+    }
+  },
+  {
+    "slug": "huduoa",
+    "type": "web",
+    "title": "Huduoa",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/huduoa/01.webp",
+      "thumb": "images/work/covers/huduoa.webp",
+      "gallery": [
+        "images/work/huduoa/02.webp",
+        "images/work/huduoa/03.webp",
+        "images/work/huduoa/04.webp",
+        "images/work/huduoa/05.webp",
+        "images/work/huduoa/06.webp",
+        "images/work/huduoa/07.webp",
+        "images/work/huduoa/08.webp",
+        "images/work/huduoa/09.webp",
+        "images/work/huduoa/10.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "مركز هدوء للصحة النفسية والأسرية: مساحة هادئة تبدأ من الشاشة.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "موقع متكامل لمركز هدوء الطبي يعرّف بخدمات المركز وبرامجه وأخصائييه، ويتيح حجز الجلسات والتسجيل في الدورات ومتابعتها من حساب واحد. صمّمته ليكون مريحًا للعين وسهل التصفّح: ألوان خضراء هادئة مع لمسات ذهبية، خمس عيادات متخصصة، برامج وورش حضورية وأونلاين، ونوافذ حجز خفيفة من أي صفحة بأربع خطوات بسيطة، بواجهة عربية كاملة."
+      },
+      "en": {
+        "tagline": "Huduoa Center for mental and family health: a calm space that starts on screen.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "A full website for Huduoa Medical Center that introduces its services, programs and specialists, and lets visitors book sessions, enroll in courses and follow them from one account. I designed it to be easy on the eyes and simple to browse: calm greens with gold accents, five specialist clinics, in-person and online programs and workshops, and light booking pop-ups available from any page in four simple steps, in a fully Arabic interface."
+      }
+    },
+    "ar": {
+      "category": "موقع إلكتروني · رعاية صحية"
+    },
+    "en": {
+      "category": "Website · Healthcare"
+    }
+  },
+  {
+    "slug": "silana",
+    "type": "app",
+    "title": "Silana",
+    "year": 2025,
+    "images": {
+      "cover": "images/work/silana/01.webp",
+      "thumb": "images/work/covers/silana.webp",
+      "gallery": [
+        "images/work/silana/02.webp",
+        "images/work/silana/03.webp",
+        "images/work/silana/04.webp",
+        "images/work/silana/05.webp",
+        "images/work/silana/06.webp",
+        "images/work/silana/07.webp",
+        "images/work/silana/08.webp",
+        "images/work/silana/09.webp",
+        "images/work/silana/10.webp",
+        "images/work/silana/11.webp",
+        "images/work/silana/12.webp",
+        "images/work/silana/13.webp"
+      ]
+    },
+    "study": {
+      "ar": {
+        "tagline": "سوق إلكتروني يجمع المتاجر العُمانية في تطبيق واحد.",
+        "role": "مصمم UX/UI",
+        "tools": "Figma",
+        "team": "مصمم المشروع",
+        "overview": "سلعنا سوق إلكتروني يجمع المتاجر العُمانية في تطبيق واحد: تصفّح، طلب عروض أسعار، سلة ودفع، وتتبّع الطلبات. أعدت تصميم التطبيق في 66 شاشة لـ iOS و Android موزّعة على 9 أقسام، من الدخول والرئيسية والبحث والفلترة، إلى صفحة المنتج وصفحة لكل متجر بإحصائياته وأقسامه، ثم السلة والدفع بأربع خطوات واضحة، بواجهة عربية كاملة."
+      },
+      "en": {
+        "tagline": "An online marketplace that brings Omani stores into one app.",
+        "role": "UX/UI Designer",
+        "tools": "Figma",
+        "team": "Lead designer",
+        "overview": "Silana is a marketplace that brings Omani stores together in one app: browse, request quotes, check out and track orders. I redesigned it across 66 iOS and Android screens in 9 sections, from sign-in, home, search and filters, to product pages and a page for every store with its stats and categories, through a four-step cart and checkout, in a fully Arabic interface."
+      }
+    },
+    "ar": {
+      "category": "تطبيق موبايل · متجر إلكتروني"
+    },
+    "en": {
+      "category": "Mobile app · Marketplace"
+    }
+  },
+  {
     "slug": "meetx",
     "type": "app",
     "title": "Meetx",
