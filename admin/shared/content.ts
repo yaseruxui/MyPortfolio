@@ -49,7 +49,7 @@ export interface Project {
 }
 
 /** Where saved changes go. */
-export type StoreMode = 'github' | 'local';
+export type StoreMode = 'github' | 'readonly' | 'local';
 
 export interface HistoryEntry {
     sha: string;

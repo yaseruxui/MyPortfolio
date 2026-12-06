@@ -106,6 +106,16 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     );
 }
 
+function ReadOnlyBanner() {
+    const { data } = useData();
+    if (data?.mode !== 'readonly') return null;
+    return (
+        <div className="border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900 md:rounded-t-xl">
+            وضع العرض فقط: بتقدر تتصفّح وتعدّل، بس «نشر» بيشتغل بعد ما تضيف <code dir="ltr">GITHUB_TOKEN</code> بإعدادات فيرسل.
+        </div>
+    );
+}
+
 /** Sekka-style frame: sidebar on the start side, the page in a bordered panel. */
 export function AppShell({ children }: { children: ReactNode }) {
     const [open, setOpen] = useState(false);
@@ -135,7 +145,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </div>
             )}
 
-            <main className="bg-background min-w-0 flex-1 pt-14 md:m-2 md:ms-0 md:rounded-xl md:border md:pt-0">{children}</main>
+            <main className="bg-background min-w-0 flex-1 pt-14 md:m-2 md:ms-0 md:rounded-xl md:border md:pt-0">
+                <ReadOnlyBanner />
+                {children}
+            </main>
         </div>
     );
 }

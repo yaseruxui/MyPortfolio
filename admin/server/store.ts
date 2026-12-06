@@ -23,10 +23,11 @@ export interface Store {
 }
 
 export function getStore(): Store {
-    if (env.githubToken()) return githubStore();
-    if (env.isLocalDev()) return localStore();
-    throw new HttpError(503, 'اللوحة مش مربوطة بـ GitHub بعد: ضيف GITHUB_TOKEN في إعدادات فيرسل.');
+    if (env.isLocalDev() && !env.githubToken()) return localStore();
+    return githubStore();
 }
+
+const NO_TOKEN = 'النشر مش شغّال بعد: ضيف GITHUB_TOKEN بإعدادات مشروع اللوحة على فيرسل. (العرض شغّال بدونه.)';
 
 /* ---------------------------------------------------------------- GitHub */
 
@@ -57,18 +58,27 @@ function githubStore(): Store {
         return (await res.json()) as T;
     };
 
+    const readOnly = !env.githubToken();
+
     const readJson = async () => {
+        if (readOnly) {
+            // Public repo: read the file without a token (write needs one).
+            const res = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/${PROJECTS_JSON}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new HttpError(502, `ما قدرت أقرأ projects.json من GitHub (${res.status}).`);
+            return res.text();
+        }
         const file = await api<{ content: string; encoding: string }>(`/contents/${PROJECTS_JSON}?ref=${encodeURIComponent(branch)}`);
         return Buffer.from(file.content, 'base64').toString('utf8');
     };
 
     return {
-        mode: 'github',
+        mode: readOnly ? 'readonly' : 'github',
         assetBase: `https://raw.githubusercontent.com/${repo}/${branch}/${PUBLIC_DIR}/`,
         repoUrl: `https://github.com/${repo}`,
         readJson,
 
         async putImage(publicPath, bytes) {
+            if (readOnly) throw new HttpError(503, NO_TOKEN);
             const blob = await api<{ sha: string }>('/git/blobs', {
                 method: 'POST',
                 body: JSON.stringify({ content: bytes.toString('base64'), encoding: 'base64' }),
@@ -77,6 +87,7 @@ function githubStore(): Store {
         },
 
         async commit(json, uploads, message, expectedJson) {
+            if (readOnly) throw new HttpError(503, NO_TOKEN);
             const ref = await api<{ object: { sha: string } }>(`/git/ref/heads/${branch}`);
             const head = await api<{ tree: { sha: string } }>(`/git/commits/${ref.object.sha}`);
             // The JSON at this exact commit must be the one the ops were applied to.
@@ -104,6 +115,7 @@ function githubStore(): Store {
         },
 
         async history() {
+            if (readOnly) return [];
             const commits = await api<{ sha: string; html_url: string; commit: { message: string; author: { date: string } } }[]>(
                 `/commits?sha=${encodeURIComponent(branch)}&path=${PROJECTS_JSON}&per_page=6`,
             );
