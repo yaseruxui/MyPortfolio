@@ -14,14 +14,6 @@ import { CaseMotion } from "@/features/work/CaseMotion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// projects added in the dashboard after a build are rendered on first visit
-export const dynamicParams = true;
-export const revalidate = 60; // = PROJECTS_REVALIDATE (must be a literal)
-
-export async function generateStaticParams() {
-  return (await getPublicProjects()).map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {

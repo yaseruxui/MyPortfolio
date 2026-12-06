@@ -14,13 +14,12 @@ import { SITE_URL } from "@/lib/site-url";
 import { getProjects } from "@/content/projects";
 import "@/styles/globals.css";
 
+
+/** Project data is read fresh from Supabase on each request (see content/projects.ts). */
+export const dynamic = "force-dynamic";
 export const viewport: Viewport = {
   themeColor: "#07070a",
 };
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({
   params,

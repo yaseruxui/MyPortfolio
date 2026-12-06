@@ -1,11 +1,12 @@
 import { cache } from "react";
+import { unstable_rethrow } from "next/navigation";
 import type { Project, Locale } from "@/types/content";
 import fallback from "./projects.json";
 
 /**
  * Projects come from the Supabase database the admin dashboard (../admin)
- * edits. Pages re-read it at most once a minute (ISR), so an edit shows up
- * without a new build. If the database can't be reached, the copy bundled in
+ * edits. Pages read it on every request (no cache), so a publish shows up on
+ * the next page load without a new build. If the database can't be reached, the copy bundled in
  * projects.json is used so the site never goes blank.
  *
  * The URL and publishable key are public by design; Row Level Security only
@@ -13,7 +14,6 @@ import fallback from "./projects.json";
  */
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://dugaveklgmyejuiynsao.supabase.co";
 const SUPABASE_KEY = process.env.SUPABASE_KEY || "sb_publishable_t7oyBFGmMF087G6dyGynWQ_98Ef4ZxL";
-export const PROJECTS_REVALIDATE = 60;
 
 /** How many case studies the home "Selected work" story tells; the rest are
     on /work. The story pins one project per scroll step, so keep it short. */
@@ -24,7 +24,7 @@ async function fromDatabase(): Promise<Project[]> {
     `${SUPABASE_URL}/rest/v1/projects?select=slug,data&hidden=eq.false&order=position.asc,slug.asc`,
     {
       headers: { apikey: SUPABASE_KEY },
-      next: { revalidate: PROJECTS_REVALIDATE, tags: ["projects"] },
+      cache: "no-store",
     },
   );
   if (!res.ok) throw new Error(`projects: ${res.status} ${await res.text()}`);
@@ -37,6 +37,7 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   try {
     return await fromDatabase();
   } catch (e) {
+    unstable_rethrow(e); // let Next see dynamic rendering, don't fall back
     console.error("[projects] database unavailable, using bundled projects.json", e);
     return (fallback as Project[]).filter((p) => !p.hidden);
   }
