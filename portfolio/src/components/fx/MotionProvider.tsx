@@ -14,6 +14,10 @@ import { useLocale } from "next-intl";
 import { gsap } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/env";
 import { localizeHref, stripLocale } from "@/i18n/localize";
+import { curtainOut } from "@/lib/entrance";
+
+/** how long the curtain may stay down before we assume the new page never ran its entrance */
+const CURTAIN_FAILSAFE_MS = 8000;
 
 interface MotionContextValue {
   scrollTo: (target: string | number | HTMLElement, opts?: object) => void;
@@ -88,8 +92,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     (target: string | number | HTMLElement, opts: object = {}) => {
       const lenis = lenisRef.current;
       if (lenis) lenis.scrollTo(target as never, { duration: 1.6, ...opts });
-      else if (typeof target !== "number")
-        (target as HTMLElement).scrollIntoView?.();
+      else if (typeof target === "number")
+        window.scrollTo({ top: target, behavior: "smooth" });
+      else if (typeof target !== "string") target.scrollIntoView?.();
     },
     [],
   );
@@ -98,6 +103,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const curtain = () => document.querySelector<HTMLElement>(".curtain");
   const mark = () => document.querySelector<HTMLElement>(".curtain__mark");
 
+  const failsafeRef = useRef<number | undefined>(undefined);
+
   const cover = useCallback((action: () => void) => {
     if (navigatingRef.current) return;
     navigatingRef.current = true;
@@ -105,6 +112,23 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       sessionStorage.setItem("transition", "1");
     } catch {}
     lenisRef.current?.stop();
+
+    // The new page's useEntrance() lifts the curtain and clears the
+    // "transition" flag. If that never happens (the route didn't change, the
+    // page has no entrance, a chunk failed to load…) the curtain would cover
+    // the site forever, so lift it ourselves after a grace period.
+    window.clearTimeout(failsafeRef.current);
+    failsafeRef.current = window.setTimeout(() => {
+      let pending = false;
+      try {
+        pending = sessionStorage.getItem("transition") === "1";
+        sessionStorage.removeItem("transition");
+      } catch {}
+      if (!pending) return;
+      navigatingRef.current = false;
+      lenisRef.current?.start();
+      if (!prefersReducedMotion()) curtainOut();
+    }, CURTAIN_FAILSAFE_MS);
 
     if (prefersReducedMotion()) {
       action();
@@ -127,8 +151,19 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigate = useCallback(
-    (href: string) => cover(() => router.push(localizeHref(href, locale))),
-    [cover, router, locale],
+    (href: string) => {
+      const [path, hash] = href.split("#");
+      // Already on this page (e.g. the header logo clicked on the home page):
+      // router.push() wouldn't remount anything, so no entrance would ever
+      // lift the curtain — it stayed down as a black screen. Just scroll.
+      if ((path || "/") === stripLocale(pathname)) {
+        const target = hash ? document.getElementById(hash) : null;
+        scrollTo(target ?? 0);
+        return;
+      }
+      cover(() => router.push(localizeHref(href, locale)));
+    },
+    [cover, router, locale, pathname, scrollTo],
   );
 
   const switchLocale = useCallback(() => {
