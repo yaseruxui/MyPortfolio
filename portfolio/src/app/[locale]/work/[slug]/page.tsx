@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LINK_KEYS, type Locale } from "@/types/content";
-import { PUBLIC_PROJECTS, getProject, projectCategory, projectSummary } from "@/content/projects";
+import { getProject, getPublicProjects, projectCategory, projectSummary } from "@/content/projects";
 import { SITE } from "@/content/site";
 import { img } from "@/utils/img";
 import { SITE_URL, alternatesFor } from "@/lib/site-url";
@@ -14,8 +14,12 @@ import { CaseMotion } from "@/features/work/CaseMotion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function generateStaticParams() {
-  return PUBLIC_PROJECTS.map((p) => ({ slug: p.slug }));
+// projects added in the dashboard after a build are rendered on first visit
+export const dynamicParams = true;
+export const revalidate = 60; // = PROJECTS_REVALIDATE (must be a literal)
+
+export async function generateStaticParams() {
+  return (await getPublicProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -24,12 +28,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const p = getProject(slug);
+  const p = await getProject(slug);
   if (!p) return {};
   const desc = p.study?.[locale as Locale].tagline ?? projectSummary(p, locale as Locale);
   const tMeta = await getTranslations({ locale, namespace: "meta" });
   const title = `${p.title} — ${tMeta("name")}`;
-  const cover = `${SITE_URL}${img(p.images.cover)}`;
+  const coverSrc = img(p.images.cover);
+  const cover = coverSrc.startsWith("http") ? coverSrc : `${SITE_URL}${coverSrc}`;
 
   return {
     title,
@@ -53,8 +58,9 @@ export default async function CasePage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const p = getProject(slug);
+  const p = await getProject(slug);
   if (!p) notFound();
+  const PUBLIC_PROJECTS = await getPublicProjects();
 
   const loc = locale as Locale;
   const s = p.study?.[loc];

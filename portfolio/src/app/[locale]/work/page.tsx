@@ -4,6 +4,7 @@ import { ProjectGrid } from "@/features/work/ProjectGrid";
 import { ArchiveMotion } from "@/features/work/ArchiveMotion";
 import { SplitText } from "@/components/ui/SplitText";
 import { alternatesFor } from "@/lib/site-url";
+import { getProjects } from "@/content/projects";
 
 export async function generateMetadata({
   params,
@@ -29,11 +30,13 @@ export default async function WorkArchivePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "work" });
+  const projects = await getProjects();
 
   return (
     <>
       <main className="work">
         <ProjectGrid
+          projects={projects}
           header={
             <div>
               <span className="label mono">{t("allLabel")}</span>

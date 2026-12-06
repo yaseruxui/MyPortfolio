@@ -7,7 +7,6 @@ import { gsap } from "@/lib/gsap";
 import { useMotion } from "@/components/fx/MotionProvider";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE } from "@/content/site";
-import { PROJECTS } from "@/content/projects";
 import { img } from "@/utils/img";
 import { SOCIAL_PATHS } from "@/content/tool-icons";
 import { BrandIcon } from "@/components/ui/BrandIcon";
@@ -29,7 +28,7 @@ const SOCIAL = [
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function SiteHeader() {
+export function SiteHeader({ projectCount }: { projectCount: number }) {
   const t = useTranslations("nav");
   const tContact = useTranslations("contact");
   const tFooter = useTranslations("footer");
@@ -152,7 +151,7 @@ export function SiteHeader() {
                   <span className="menu__text">{t(s.id)}</span>
                   {s.id === "work" && (
                     <sup className="menu__sup mono" dir="ltr">
-                      {pad(PROJECTS.length)}
+                      {pad(projectCount)}
                     </sup>
                   )}
                 </a>

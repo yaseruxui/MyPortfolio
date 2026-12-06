@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import { PUBLIC_PROJECTS } from "@/content/projects";
+import { getPublicProjects } from "@/content/projects";
 import { SITE_URL, alternatesFor } from "@/lib/site-url";
 
 /** /sitemap.xml — every page in both languages, cross-linked with hreflang. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/work", "/cv", ...PUBLIC_PROJECTS.map((p) => `/work/${p.slug}`)];
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getPublicProjects();
+  const paths = ["", "/work", "/cv", ...projects.map((p) => `/work/${p.slug}`)];
   const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`;
 
   return paths.flatMap((path) => {

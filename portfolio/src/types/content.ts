@@ -45,6 +45,8 @@ export interface Project {
   /** project under NDA: cover is hidden behind a locked/confidential panel and
       the card does not link out or open a case study */
   nda?: boolean;
+  /** kept in projects.json but left off the site (set from the admin dashboard) */
+  hidden?: boolean;
   images: {
     cover: string;
     /** dark site cover used on the home work section and /work grid

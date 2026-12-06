@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
-import { CASE_STUDIES, projectCategory } from "@/content/projects";
-import type { Locale } from "@/types/content";
+import { projectCategory } from "@/content/projects";
+import type { Locale, Project } from "@/types/content";
 import { img } from "@/utils/img";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 
@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * scrubs between them; the side index and its bar track progress.
  * Below 900px (or with reduced motion) everything stacks: cover, then details.
  */
-export function WorkStory() {
+export function WorkStory({ caseStudies: CASE_STUDIES }: { caseStudies: Project[] }) {
   const t = useTranslations("work");
   const tCase = useTranslations("case");
   const tCursor = useTranslations("cursor");

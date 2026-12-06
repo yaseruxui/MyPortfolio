@@ -1,9 +1,10 @@
 import { useTranslations } from "next-intl";
 import { WorkStory } from "@/features/work/WorkStory";
+import type { Project } from "@/types/content";
 import { SplitText } from "@/components/ui/SplitText";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 
-export function Work() {
+export function Work({ caseStudies }: { caseStudies: Project[] }) {
   const t = useTranslations("work");
 
   return (
@@ -18,7 +19,7 @@ export function Work() {
         </div>
       </div>
 
-      <WorkStory />
+      <WorkStory caseStudies={caseStudies} />
 
       <div className="work__cta">
         <TransitionLink href="/work" className="btn magnetic">
