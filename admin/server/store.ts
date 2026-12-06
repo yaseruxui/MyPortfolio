@@ -37,7 +37,7 @@ function githubStore(): Store {
     const repo = env.githubRepo();
     const branch = env.githubBranch();
     const api = async <T>(p: string, init: RequestInit = {}): Promise<T> => {
-        const res = await fetch(`https://api.github.com/repos/${repo}${p}`, {
+        const res = await fetch(`${env.githubApi()}/repos/${repo}${p}`, {
             ...init,
             headers: {
                 accept: 'application/vnd.github+json',
