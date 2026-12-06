@@ -1,8 +1,8 @@
 import type { Project, Locale } from "@/types/content";
 import data from "./projects.json";
 
-/** Order here = order on the site. */
-export const PROJECTS = data as Project[];
+/** Order here = order on the site. Hidden projects (admin dashboard) are left out. */
+export const PROJECTS = (data as Project[]).filter((p) => !p.hidden);
 
 /** Projects that have a full case study (the home "Selected work" story). */
 export const CASE_STUDIES: Project[] = PROJECTS.filter((p) => p.study);
