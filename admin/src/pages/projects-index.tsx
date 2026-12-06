@@ -13,9 +13,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
 import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { siteLink, TYPE_LABELS, useData } from '@/lib/data';
+import { SITE_URL } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import { closestCenter, DndContext, type DragEndEvent, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import {
@@ -233,8 +235,8 @@ export default function ProjectsIndex() {
     const publish = async () => {
         setSaving(true);
         try {
-            const res = await save({ ops, uploads: [], message: 'تحديث قائمة المشاريع (ترتيب/إظهار/حذف)' });
-            toast.success('تم النشر', { description: res.commitUrl ? 'الموقع بيتحدّث خلال دقيقة أو دقيقتين.' : 'انحفظ بمجلد portfolio على جهازك.' });
+            await save(ops);
+            toast.success('تم النشر', { description: 'الموقع بيتحدّث خلال دقيقة تقريبًا.' });
         } catch (e) {
             toast.error((e as Error).message);
         } finally {
@@ -253,7 +255,7 @@ export default function ProjectsIndex() {
                 actions={
                     <>
                         <Button variant="outline" asChild>
-                            <a href={siteLink(data.siteUrl)} target="_blank" rel="noreferrer">
+                            <a href={siteLink(SITE_URL)} target="_blank" rel="noreferrer">
                                 صفحة الأعمال <ExternalLink />
                             </a>
                         </Button>
@@ -269,10 +271,9 @@ export default function ProjectsIndex() {
                     <Search className="text-muted-foreground absolute start-3 top-1/2 size-4 -translate-y-1/2" />
                     <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث باسم المشروع…" className="ps-9" />
                 </div>
-                <select
+                <NativeSelect
                     value={type}
                     onChange={(e) => setType(e.target.value as ProjectType | 'all')}
-                    className="border-input bg-card h-10 rounded-md border px-3 text-sm"
                     aria-label="النوع"
                 >
                     <option value="all">كل الأنواع</option>
@@ -281,17 +282,16 @@ export default function ProjectsIndex() {
                             {l}
                         </option>
                     ))}
-                </select>
-                <select
+                </NativeSelect>
+                <NativeSelect
                     value={status}
                     onChange={(e) => setStatus(e.target.value as Status)}
-                    className="border-input bg-card h-10 rounded-md border px-3 text-sm"
                     aria-label="الحالة"
                 >
                     <option value="all">كل الحالات</option>
                     <option value="visible">ظاهر</option>
                     <option value="hidden">مخفي</option>
-                </select>
+                </NativeSelect>
                 <div className="bg-muted ms-auto hidden gap-1 rounded-lg p-1 sm:inline-flex">
                     {(
                         [
@@ -369,7 +369,7 @@ export default function ProjectsIndex() {
                                                 />
                                             </TableCell>
                                             <TableCell>
-                                                <RowMenu p={p} siteUrl={data.siteUrl} onDelete={setDeleting} />
+                                                <RowMenu p={p} siteUrl={SITE_URL} onDelete={setDeleting} />
                                             </TableCell>
                                         </SortableRow>
                                     ))}
@@ -389,7 +389,7 @@ export default function ProjectsIndex() {
                                                 <div className="truncate font-semibold hover:underline">{p.title}</div>
                                                 <div className="text-muted-foreground text-sm tabular-nums">{p.year}</div>
                                             </Link>
-                                            <RowMenu p={p} siteUrl={data.siteUrl} onDelete={setDeleting} />
+                                            <RowMenu p={p} siteUrl={SITE_URL} onDelete={setDeleting} />
                                         </div>
                                         <Tags p={p} />
                                         <div className="mt-auto flex items-center justify-between border-t pt-3">
@@ -433,7 +433,7 @@ export default function ProjectsIndex() {
                     <AlertDialogHeader>
                         <AlertDialogTitle>حذف «{deleting?.title}»؟</AlertDialogTitle>
                         <AlertDialogDescription>
-                            المشروع بينشال من الموقع لما تضغط «نشر». إذا بدك ترجعه لاحقًا، الأفضل تخفيه بدل ما تحذفه. صوره بتضل بالريبو.
+                            المشروع بينشال من الموقع لما تضغط «نشر». إذا بدك ترجعه لاحقًا، الأفضل تخفيه بدل ما تحذفه.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

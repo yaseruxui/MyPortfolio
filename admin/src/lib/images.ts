@@ -1,19 +1,10 @@
-import type { Upload } from '../../shared/content';
-import { api } from './api';
+import { BUCKET, REPO_PUBLIC, supabase } from './supabase';
 
-/** Previews of images uploaded in this tab (not on GitHub/raw yet). */
-const localPreviews = new Map<string, string>();
-
-let assetBase = '/';
-export function setAssetBase(base: string) {
-    assetBase = base;
-}
-
-/** URL to show a project image (a path under portfolio/public). */
+/** URL to show a project image: an uploaded image (https) or a path under the site's /public. */
 export function imageUrl(path: string | undefined | null): string {
     if (!path) return '';
     if (/^https?:\/\//.test(path)) return path;
-    return localPreviews.get(path) ?? assetBase + path.replace(/^\/+/, '');
+    return REPO_PUBLIC + path.replace(/^\/+/, '');
 }
 
 const MAX_SIDE = 2400;
@@ -36,13 +27,23 @@ async function prepare(file: File): Promise<Blob> {
     return blob && blob.type === 'image/webp' && blob.size < file.size * 1.1 ? blob : file;
 }
 
-export async function uploadImage(file: File, slug: string): Promise<Upload> {
+const EXT: Record<string, string> = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/svg+xml': 'svg', 'image/gif': 'gif' };
+
+/** Uploads to Storage (work/<slug>/<name>-<random>.<ext>) and returns the public URL. */
+export async function uploadImage(file: File, slug: string): Promise<string> {
     const blob = await prepare(file);
-    const upload = await api<Upload>(`/api/upload?slug=${encodeURIComponent(slug)}&name=${encodeURIComponent(file.name)}`, {
-        method: 'POST',
-        headers: { 'content-type': blob.type || file.type },
-        body: blob,
-    });
-    localPreviews.set(upload.path, URL.createObjectURL(blob));
-    return upload;
+    const type = blob.type || file.type;
+    const ext = EXT[type];
+    if (!ext) throw new Error('نوع الصورة غير مدعوم (WebP, JPG, PNG, SVG, GIF).');
+    const base =
+        file.name
+            .toLowerCase()
+            .replace(/\.[a-z0-9]+$/, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 40) || 'image';
+    const path = `work/${slug}/${base}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: type, cacheControl: '31536000' });
+    if (error) throw new Error(error.message);
+    return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }

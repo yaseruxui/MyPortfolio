@@ -1,6 +1,7 @@
 import { AppShell } from '@/components/app-shell';
 import { Toaster } from '@/components/ui/sonner';
-import { api } from '@/lib/api';
+import { supabase } from '@/lib/supabase';
+import type { Session } from '@supabase/supabase-js';
 import { DataProvider, useData } from '@/lib/data';
 import Dashboard from '@/pages/dashboard';
 import Login from '@/pages/login';
@@ -43,26 +44,21 @@ function Pages() {
 }
 
 export default function App() {
-    const [session, setSession] = useState<{ authed: boolean; configured: boolean } | null>(null);
-    const check = () =>
-        api<{ authed: boolean; configured: boolean }>('/api/session')
-            .then(setSession)
-            .catch(() => setSession({ authed: false, configured: true }));
+    const [session, setSession] = useState<Session | null | undefined>(undefined);
 
     useEffect(() => {
-        void check();
-        const out = () => setSession((s) => ({ configured: s?.configured ?? true, authed: false }));
-        window.addEventListener('admin:signed-out', out);
-        return () => window.removeEventListener('admin:signed-out', out);
+        void supabase.auth.getSession().then(({ data }) => setSession(data.session));
+        const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+        return () => data.subscription.unsubscribe();
     }, []);
 
     return (
         <>
             <Toaster position="bottom-left" dir="rtl" richColors />
-            {!session ? (
+            {session === undefined ? (
                 <Loading />
-            ) : !session.authed ? (
-                <Login configured={session.configured} onSignedIn={() => void check()} />
+            ) : !session ? (
+                <Login />
             ) : (
                 <BrowserRouter>
                     <DataProvider>

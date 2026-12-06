@@ -1,8 +1,9 @@
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { siteLink, useData } from '@/lib/data';
+import { SITE_URL } from '@/lib/supabase';
 import { timeAgo } from '@/lib/utils';
-import { BookOpen, Eye, EyeOff, FolderKanban, GitCommitHorizontal, Lock, Plus, Star } from 'lucide-react';
+import { BookOpen, Eye, EyeOff, FolderKanban, Lock, Pencil, Plus, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function Stat({ label, value, icon: Icon }: { label: string; value: number; icon: typeof Eye }) {
@@ -31,7 +32,7 @@ export default function Dashboard() {
                 actions={
                     <>
                         <Button variant="outline" asChild>
-                            <a href={siteLink(data.siteUrl)} target="_blank" rel="noreferrer">
+                            <a href={siteLink(SITE_URL)} target="_blank" rel="noreferrer">
                                 صفحة الأعمال
                             </a>
                         </Button>
@@ -54,38 +55,27 @@ export default function Dashboard() {
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <div className="bg-card rounded-xl border">
-                    <div className="flex items-center justify-between border-b p-4">
+                    <div className="border-b p-4">
                         <h2 className="font-semibold">آخر التعديلات</h2>
-                        {data.repoUrl && (
-                            <a className="text-muted-foreground text-sm hover:underline" href={`${data.repoUrl}/commits`} target="_blank" rel="noreferrer">
-                                السجل الكامل
-                            </a>
-                        )}
                     </div>
-                    {data.history.length === 0 ? (
-                        <p className="text-muted-foreground p-4 text-sm">
-                            {data.mode === 'local' ? 'وضع محلي: التعديلات بتنحفظ مباشرة بمجلد portfolio على جهازك.' : 'ما في تعديلات بعد.'}
-                        </p>
-                    ) : (
-                        <ul className="divide-y">
-                            {data.history.map((h) => (
-                                <li key={h.sha}>
-                                    <a href={h.url} target="_blank" rel="noreferrer" className="hover:bg-muted/50 flex items-center gap-3 p-4 text-sm">
-                                        <GitCommitHorizontal className="text-muted-foreground size-4 shrink-0" />
-                                        <span className="min-w-0 flex-1 truncate">{h.message}</span>
-                                        <span className="text-muted-foreground shrink-0 text-xs">{timeAgo(h.date)}</span>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                    <ul className="divide-y">
+                        {data.history.map((h) => (
+                            <li key={h.slug}>
+                                <Link to={`/projects/${h.slug}`} className="hover:bg-muted/50 flex items-center gap-3 p-4 text-sm">
+                                    <Pencil className="text-muted-foreground size-4 shrink-0" />
+                                    <span className="min-w-0 flex-1 truncate">{h.title}</span>
+                                    <span className="text-muted-foreground shrink-0 text-xs">{timeAgo(h.date)}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
                 <div className="bg-card rounded-xl border p-5 text-sm leading-7">
                     <h2 className="mb-2 font-semibold">كيف بيشتغل النشر؟</h2>
                     <ul className="text-muted-foreground list-disc ps-5">
-                        <li>كل ضغطة «نشر» بتحفظ التعديلات (والصور الجديدة) دفعة وحدة بملف المشاريع تبع الموقع.</li>
-                        <li>فيرسل بيبني الموقع من جديد تلقائيًا، والتعديل بيظهر خلال دقيقة أو دقيقتين.</li>
+                        <li>كل ضغطة «نشر» بتحفظ التعديلات مباشرة بقاعدة البيانات (Supabase)، والصور الجديدة بتنرفع على تخزين Supabase.</li>
+                        <li>الموقع بيقرأ من قاعدة البيانات، والتعديل بيبين عليه خلال دقيقة تقريبًا، بدون ما ينبني من جديد.</li>
                         <li>
                             المشاريع المخفية بتضل محفوظة هون بس ما بتظهر بالموقع. <EyeOff className="inline size-3.5" />
                         </li>

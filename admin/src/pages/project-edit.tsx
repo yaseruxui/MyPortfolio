@@ -1,10 +1,12 @@
 import { GalleryField, ImageField, type Uploader } from '@/components/image-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { siteLink, TYPE_LABELS, useData } from '@/lib/data';
+import { SITE_URL } from '@/lib/supabase';
 import { uploadImage } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import { ArrowRight, ExternalLink, Loader2, RotateCcw } from 'lucide-react';
@@ -20,7 +22,6 @@ import {
     type ProjectLink,
     type ProjectSummary,
     type ProjectType,
-    type Upload,
 } from '../../shared/content';
 
 type Mode = 'study' | 'summary';
@@ -165,7 +166,6 @@ export default function ProjectEdit() {
     }, [isNew, source]);
 
     const [form, setForm] = useState<Form>(initial);
-    const [uploads, setUploads] = useState<Upload[]>([]);
     const [lang, setLang] = useState<Locale>('ar');
     const [saving, setSaving] = useState(false);
     const [draft, setDraft] = useState<Form | null>(null);
@@ -219,7 +219,7 @@ export default function ProjectEdit() {
             toast.error('اكتب رابط المشروع (slug) بالإنجليزي قبل رفع الصور.');
             return [];
         }
-        const done: Upload[] = [];
+        const done: string[] = [];
         for (const file of files) {
             try {
                 done.push(await uploadImage(file, form.slug));
@@ -227,24 +227,16 @@ export default function ProjectEdit() {
                 toast.error(`${file.name}: ${(e as Error).message}`);
             }
         }
-        setUploads((u) => [...u, ...done]);
-        return done.map((u) => u.path);
+        return done;
     };
 
     const publish = async () => {
         setSaving(true);
         try {
             const project = toProject(form);
-            // Only commit uploads the project still uses.
-            const used = new Set([project.images.cover, project.images.thumb, project.images.card, ...(project.images.gallery ?? [])]);
-            const res = await save({
-                ops: [{ op: 'upsert', originalSlug: isNew ? null : routeSlug!, project }],
-                uploads: uploads.filter((u) => used.has(u.path)),
-                message: `${isNew ? 'إضافة' : 'تعديل'} مشروع ${project.title}`,
-            });
+            await save([{ op: 'upsert', originalSlug: isNew ? null : routeSlug!, project }]);
             localStorage.removeItem(draftKey);
-            setUploads([]);
-            toast.success('تم النشر', { description: res.commitUrl ? 'الموقع بيتحدّث خلال دقيقة أو دقيقتين.' : 'انحفظ بمجلد portfolio على جهازك.' });
+            toast.success('تم النشر', { description: form.hidden ? 'المشروع محفوظ ومخفي عن الموقع.' : 'الموقع بيتحدّث خلال دقيقة تقريبًا.' });
             if (isNew || project.slug !== routeSlug) navigate(`/projects/${project.slug}`, { replace: true });
         } catch (e) {
             toast.error((e as Error).message);
@@ -274,7 +266,7 @@ export default function ProjectEdit() {
                 <div className="flex items-center gap-2">
                     {!isNew && !source?.hidden && !source?.nda && (
                         <Button variant="outline" asChild>
-                            <a href={siteLink(data.siteUrl, routeSlug)} target="_blank" rel="noreferrer">
+                            <a href={siteLink(SITE_URL, routeSlug)} target="_blank" rel="noreferrer">
                                 عرض في الموقع <ExternalLink />
                             </a>
                         </Button>
@@ -337,17 +329,17 @@ export default function ProjectEdit() {
                                 />
                             </Field>
                             <Field label="النوع">
-                                <select
+                                <NativeSelect
                                     value={form.type}
                                     onChange={(e) => set('type', e.target.value as ProjectType)}
-                                    className="border-input bg-card h-10 rounded-md border px-3 text-sm"
+                                    className="w-full"
                                 >
                                     {Object.entries(TYPE_LABELS).map(([v, l]) => (
                                         <option key={v} value={v}>
                                             {l}
                                         </option>
                                     ))}
-                                </select>
+                                </NativeSelect>
                             </Field>
                             <Field label="السنة">
                                 <Input type="number" dir="ltr" value={form.year} onChange={(e) => set('year', e.target.value)} />
@@ -432,10 +424,10 @@ export default function ProjectEdit() {
                             />
                         </div>
                         <Field label="موضع صورة البطاقة">
-                            <select
+                            <NativeSelect
                                 value={form.images.cardPosition}
                                 onChange={(e) => setImg('cardPosition', e.target.value)}
-                                className="border-input bg-card h-10 max-w-60 rounded-md border px-3 text-sm"
+                                className="w-full max-w-60"
                             >
                                 {POSITIONS.map(([v, l]) => (
                                     <option key={v} value={v}>
@@ -443,7 +435,7 @@ export default function ProjectEdit() {
                                     </option>
                                 ))}
                                 {!POSITIONS.some(([v]) => v === form.images.cardPosition) && <option value={form.images.cardPosition}>{form.images.cardPosition}</option>}
-                            </select>
+                            </NativeSelect>
                         </Field>
                         <div className="flex flex-col gap-2">
                             <Label>معرض دراسة الحالة</Label>

@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
-import { api } from '@/lib/api';
+import { SITE_URL, supabase } from '@/lib/supabase';
 import { useAppearance } from '@/lib/appearance';
-import { useData } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ExternalLink, FolderKanban, LayoutDashboard, LogOut, Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -54,10 +53,8 @@ function AppearanceToggle() {
 }
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
-    const { data } = useData();
     const signOut = async () => {
-        await api('/api/session', { method: 'DELETE' }).catch(() => {});
-        window.dispatchEvent(new Event('admin:signed-out'));
+        await supabase.auth.signOut();
     };
     return (
         <div className="flex h-full flex-col gap-4 p-3">
@@ -85,9 +82,9 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                 ))}
             </nav>
             <div className="mt-auto flex flex-col gap-3">
-                {data && (
+                {(
                     <a
-                        href={data.siteUrl}
+                        href={SITE_URL}
                         target="_blank"
                         rel="noreferrer"
                         className="text-sidebar-foreground hover:bg-sidebar-accent/70 flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium"
@@ -102,16 +99,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                     </Button>
                 </div>
             </div>
-        </div>
-    );
-}
-
-function ReadOnlyBanner() {
-    const { data } = useData();
-    if (data?.mode !== 'readonly') return null;
-    return (
-        <div className="border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900 md:rounded-t-xl">
-            وضع العرض فقط: بتقدر تتصفّح وتعدّل، بس «نشر» بيشتغل بعد ما تضيف <code dir="ltr">GITHUB_TOKEN</code> بإعدادات فيرسل.
         </div>
     );
 }
@@ -146,7 +133,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
 
             <main className="bg-background min-w-0 flex-1 pt-14 md:m-2 md:ms-0 md:rounded-xl md:border md:pt-0">
-                <ReadOnlyBanner />
                 {children}
             </main>
         </div>

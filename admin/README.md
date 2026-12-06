@@ -8,47 +8,35 @@
   (رفع بالسحب، تحويل تلقائي لـ WebP، ترتيب بالسحب)، الروابط، NDA. مسودة محلية تلقائية.
 - **نظرة عامة**: أرقام سريعة وآخر التعديلات.
 
-## كيف بتحفظ؟
+## وين البيانات؟ (Supabase)
 
-ما في قاعدة بيانات. اللوحة بتقرأ وبتكتب نفس ملف الموقع
-`portfolio/src/content/projects.json` والصور بـ `portfolio/public/images/work/<slug>/`.
+- **جدول `projects`**: صف لكل مشروع (`slug`, `position` للترتيب, `hidden`, `data` = باقي الحقول JSON).
+- **جدول `admins`**: الإيميلات المسموح لها تعدّل.
+- **Storage bucket `portfolio`**: الصور (`work/<slug>/...`)، عامة للقراءة.
+- **الدخول**: Supabase Auth (إيميل + كلمة سر).
+- **الحماية**: Row Level Security. أي حدا بيقدر يقرأ المشاريع الظاهرة، والكتابة بس للي إيميله بجدول `admins`.
+  عشان هيك مفتاح الـ publishable موجود بالكود عادي.
 
-- **على فيرسل**: كل «نشر» = commit واحد على GitHub (الـ JSON + الصور الجديدة)، وفيرسل
-  بيبني الموقع من جديد تلقائيًا (دقيقة أو دقيقتين). الحفظ بيطبّق التعديل على آخر نسخة
-  من الملف، فتعديلين من مكانين ما بيمسحوا بعض.
-- **محليًا** (`npm run dev` بدون `GITHUB_TOKEN`): بتكتب مباشرة بمجلد `../portfolio`.
+الموقع (`portfolio/`) بيقرأ نفس الجدول (ISR كل 60 ثانية)، فالتعديل بيبيّن خلال دقيقة بدون build.
+إذا Supabase ما ردّ، الموقع بيرجع لـ `portfolio/src/content/projects.json`.
 
 ## التشغيل محليًا
 
 ```bash
 cd admin
 npm install
-echo "ADMIN_PASSWORD=أي-كلمة-سر" > .env.local
 npm run dev        # http://localhost:4331
 ```
 
-## النشر على فيرسل (مرة وحدة)
+متغيرات اختيارية (`.env.local`): `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`, `VITE_SITE_URL`.
 
-1. مشروع جديد على فيرسل من نفس الريبو `yaseruxui/MyPortfolio`، و **Root Directory = `admin`**
-   (الـ framework بيتعرّف لحاله: Vite).
-2. متغيرات البيئة:
+## النشر على فيرسل
 
-| المتغير | شو هو |
-| --- | --- |
-| `ADMIN_PASSWORD` | كلمة سر الدخول للوحة. تغييرها بيطلّع كل الجلسات. |
-| `GITHUB_TOKEN` | Fine-grained token لريبو `MyPortfolio` بس، بصلاحية **Contents: Read and write**. |
-| `GITHUB_REPO` | اختياري، الافتراضي `yaseruxui/MyPortfolio`. |
-| `GITHUB_BRANCH` | اختياري، الافتراضي `main`. |
-| `SITE_URL` | اختياري، رابط الموقع لأزرار «عرض في الموقع» (الافتراضي `https://yaser.design`). |
-
-3. بمشروع الموقع (`portfolio`) على فيرسل، الأفضل تضيف بـ Settings → Git →
-   **Ignored Build Step** هالأمر، عشان تعديلات `admin/` لحالها ما تبني الموقع:
-   `git diff HEAD^ HEAD --quiet -- .` (وبمشروع اللوحة نفس الشي).
+مشروع `portfolio-admin`، Root Directory = `admin`، Framework = Vite. ما في متغيرات لازمة.
 
 ## ملاحظات
 
-- `hidden: true` بالمشروع = محفوظ باللوحة وما بيظهر بالموقع (الموقع بيفلتره بـ `src/content/projects.ts`).
 - مشاريع NDA: اللوحة بتشغّل/بتطفّي العلامة بس. الرابط والصورة السرية لسا بـ
-  `portfolio/src/content/nda.server.ts` و `portfolio/private/` (لازم يضلّوا خارج المتصفح).
+  `portfolio/src/content/nda.server.ts` و `portfolio/private/`.
 - نوع البيانات المشترك بـ `shared/content.ts` نسخة من `portfolio/src/types/content.ts`، خليهم متطابقين.
-- لما تحذف مشروع، صوره بتضل بالريبو.
+- إضافة أدمن جديد: سجّل المستخدم بـ Supabase Auth وضيف إيميله لجدول `admins`.

@@ -1,24 +1,16 @@
-import { LINK_KEYS, LOCALES, PROJECT_TYPES, SLUG_RE, type Project, type ProjectSummary, type SaveOp } from '../shared/content.js';
-import { HttpError } from './http.js';
+import { LINK_KEYS, LOCALES, PROJECT_TYPES, SLUG_RE, type Project, type ProjectSummary, type SaveOp } from './content';
 
-export function parseProjects(json: string): Project[] {
-    const data = JSON.parse(json) as unknown;
-    if (!Array.isArray(data)) throw new Error('projects.json is not an array');
-    return data as Project[];
-}
-
-/** Same formatting as the hand-written file: 2 spaces, trailing newline. */
-export function serialize(projects: Project[]): string {
-    return `${JSON.stringify(projects, null, 2)}\n`;
-}
+/** A problem with what was entered; the message is shown to the user as is. */
+export class ValidationError extends Error {}
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
-/** A path under /public: relative, no "..", no scheme. */
+/** A path under the site's /public (older images) or an https URL (uploads). */
 function imagePath(v: unknown, field: string): string {
     const p = str(v).replace(/^\/+/, '');
     if (!p) return '';
-    if (p.includes('..') || /^[a-z]+:/i.test(p)) throw new HttpError(422, `مسار الصورة غير صالح (${field}).`);
+    if (/^https:\/\//i.test(str(v))) return str(v); // uploaded to Supabase Storage
+    if (p.includes('..') || /^[a-z]+:/i.test(p)) throw new ValidationError(`مسار الصورة غير صالح (${field}).`);
     return p;
 }
 
@@ -29,15 +21,15 @@ function imagePath(v: unknown, field: string): string {
 export function normalize(input: Project): Project {
     const slug = str(input.slug);
     const title = str(input.title);
-    if (!SLUG_RE.test(slug)) throw new HttpError(422, 'الرابط (slug) لازم يكون حروف إنجليزية صغيرة وأرقام وشرطات فقط.');
-    if (!title) throw new HttpError(422, 'اسم المشروع مطلوب.');
-    if (!PROJECT_TYPES.includes(input.type)) throw new HttpError(422, 'نوع المشروع غير صالح.');
+    if (!SLUG_RE.test(slug)) throw new ValidationError('الرابط (slug) لازم يكون حروف إنجليزية صغيرة وأرقام وشرطات فقط.');
+    if (!title) throw new ValidationError('اسم المشروع مطلوب.');
+    if (!PROJECT_TYPES.includes(input.type)) throw new ValidationError('نوع المشروع غير صالح.');
     const year = Number(input.year);
-    if (!Number.isInteger(year) || year < 1990 || year > 2100) throw new HttpError(422, 'السنة غير صالحة.');
+    if (!Number.isInteger(year) || year < 1990 || year > 2100) throw new ValidationError('السنة غير صالحة.');
 
     const img = input.images ?? ({} as Project['images']);
     const cover = imagePath(img.cover, 'cover');
-    if (!cover) throw new HttpError(422, 'صورة الغلاف مطلوبة.');
+    if (!cover) throw new ValidationError('صورة الغلاف مطلوبة.');
     const images: Project['images'] = { cover };
     const thumb = imagePath(img.thumb, 'thumb');
     const card = imagePath(img.card, 'card');
@@ -75,7 +67,7 @@ export function normalize(input: Project): Project {
     for (const k of LINK_KEYS) {
         const url = str(input.links?.[k]);
         if (!url) continue;
-        if (!/^https?:\/\//i.test(url)) throw new HttpError(422, `الرابط ${k} لازم يبدأ بـ https://`);
+        if (!/^https?:\/\//i.test(url)) throw new ValidationError(`الرابط ${k} لازم يبدأ بـ https://`);
         links[k] = url;
     }
     if (Object.keys(links).length) out.links = links;
@@ -86,7 +78,7 @@ export function applyOps(list: Project[], ops: SaveOp[]): Project[] {
     let projects = [...list];
     const find = (slug: string) => {
         const i = projects.findIndex((p) => p.slug === slug);
-        if (i < 0) throw new HttpError(409, `المشروع «${slug}» مش موجود (يمكن انحذف من مكان ثاني). حدّث الصفحة.`);
+        if (i < 0) throw new ValidationError(`المشروع «${slug}» مش موجود (يمكن انحذف من مكان ثاني). حدّث الصفحة.`);
         return i;
     };
 
@@ -95,7 +87,7 @@ export function applyOps(list: Project[], ops: SaveOp[]): Project[] {
             case 'upsert': {
                 const p = normalize(op.project);
                 const at = op.originalSlug ? find(op.originalSlug) : -1;
-                if (projects.some((x, i) => x.slug === p.slug && i !== at)) throw new HttpError(422, `في مشروع ثاني بنفس الرابط «${p.slug}».`);
+                if (projects.some((x, i) => x.slug === p.slug && i !== at)) throw new ValidationError(`في مشروع ثاني بنفس الرابط «${p.slug}».`);
                 if (at >= 0) projects[at] = p;
                 else projects.unshift(p); // new projects go first; reorder from the list
                 break;

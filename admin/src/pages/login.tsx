@@ -1,11 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { api } from '@/lib/api';
+import { supabase } from '@/lib/supabase';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 
-export default function Login({ configured, onSignedIn }: { configured: boolean; onSignedIn: () => void }) {
+export default function Login() {
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -15,8 +16,8 @@ export default function Login({ configured, onSignedIn }: { configured: boolean;
         setBusy(true);
         setError(null);
         try {
-            await api('/api/session', { method: 'POST', json: { password } });
-            onSignedIn();
+            const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+            if (error) throw new Error(error.message === 'Invalid login credentials' ? 'الإيميل أو كلمة السر غلط.' : error.message);
         } catch (err) {
             setError((err as Error).message);
         } finally {
@@ -31,20 +32,19 @@ export default function Login({ configured, onSignedIn }: { configured: boolean;
                     <div className="bg-primary text-primary-foreground flex size-12 items-center justify-center rounded-xl text-xl font-bold">ي</div>
                     <div>
                         <h1 className="text-xl font-bold">لوحة البورتفوليو</h1>
-                        <p className="text-muted-foreground mt-1 text-sm">ادخل كلمة السر لإدارة المشاريع</p>
+                        <p className="text-muted-foreground mt-1 text-sm">سجّل دخولك لإدارة المشاريع</p>
                     </div>
                 </div>
-                {!configured && (
-                    <p className="rounded-md bg-amber-100 p-3 text-sm text-amber-900">
-                        ما في كلمة سر للوحة بعد. ضيف <code dir="ltr">ADMIN_PASSWORD</code> في إعدادات المشروع على فيرسل.
-                    </p>
-                )}
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="email">الإيميل</Label>
+                    <Input id="email" type="email" dir="ltr" autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+                </div>
                 <div className="flex flex-col gap-2">
                     <Label htmlFor="password">كلمة السر</Label>
-                    <Input id="password" type="password" autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <Input id="password" type="password" dir="ltr" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                     {error && <p className="text-destructive text-sm">{error}</p>}
                 </div>
-                <Button type="submit" disabled={busy || !password}>
+                <Button type="submit" disabled={busy || !password || !email}>
                     {busy && <Loader2 className="animate-spin" />} دخول
                 </Button>
             </form>

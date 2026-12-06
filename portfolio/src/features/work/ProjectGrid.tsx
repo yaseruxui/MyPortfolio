@@ -3,8 +3,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { PROJECTS, projectCategory } from "@/content/projects";
-import type { Locale, ProjectType } from "@/types/content";
+import { projectCategory } from "@/content/projects";
+import type { Locale, Project, ProjectType } from "@/types/content";
 import { img } from "@/utils/img";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { NdaCard, NdaCountdown, NdaModal, useNdaAccess } from "./NdaGate";
@@ -18,7 +18,7 @@ const TYPE_ORDER: ProjectType[] = ["app", "web", "brand"];
  * The consumer wraps this in a <section className="work"> and supplies the
  * left-hand header (label + title).
  */
-export function ProjectGrid({ header }: { header: ReactNode }) {
+export function ProjectGrid({ header, projects: PROJECTS }: { header: ReactNode; projects: Project[] }) {
   const t = useTranslations("work");
   const tCursor = useTranslations("cursor");
   const locale = useLocale() as Locale;

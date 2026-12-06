@@ -11,6 +11,7 @@ import { Cursor } from "@/components/fx/Cursor";
 import { SiteHeader } from "@/components/common/SiteHeader";
 import { SiteFooter } from "@/components/common/SiteFooter";
 import { SITE_URL } from "@/lib/site-url";
+import { getProjects } from "@/content/projects";
 import "@/styles/globals.css";
 
 export const viewport: Viewport = {
@@ -65,6 +66,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const dir = locale === "ar" ? "rtl" : "ltr";
+  const projectCount = (await getProjects()).length;
 
   return (
     <html lang={locale} dir={dir}>
@@ -86,7 +88,7 @@ export default async function LocaleLayout({
           <MotionProvider>
             <Overlays />
             <Cursor />
-            <SiteHeader />
+            <SiteHeader projectCount={projectCount} />
             {children}
             <SiteFooter />
           </MotionProvider>
