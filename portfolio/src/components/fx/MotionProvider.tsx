@@ -44,6 +44,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
   const navigatingRef = useRef(false);
+  /** true from cover() until the route it pushed has mounted */
+  const coveredRef = useRef(false);
 
   /* ---- Lenis smooth scroll + gsap ticker (ported from core.js) ---- */
   useEffect(() => {
@@ -108,6 +110,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const cover = useCallback((action: () => void) => {
     if (navigatingRef.current) return;
     navigatingRef.current = true;
+    coveredRef.current = true;
     try {
       sessionStorage.setItem("transition", "1");
     } catch {}
@@ -177,6 +180,41 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     navigatingRef.current = false;
   });
+
+  // Browser back/forward never goes through cover(): no "transition" flag is
+  // set, so the arriving page won't lift the curtain. Drop any pending flag on
+  // popstate (a cover() interrupted by Back) …
+  useEffect(() => {
+    const onPop = () => {
+      coveredRef.current = false;
+      try {
+        sessionStorage.removeItem("transition");
+      } catch {}
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // … and on every route change that didn't come through cover(), make sure
+  // the curtain is up and scrolling works, whatever state the previous page
+  // left them in. This is the catch-all for every navigation path.
+  useEffect(() => {
+    // arrived through cover(): the page's useEntrance() plays the uncover
+    if (coveredRef.current) {
+      coveredRef.current = false;
+      return;
+    }
+    const c = curtain();
+    if (c) {
+      gsap.killTweensOf([c, mark()]);
+      gsap.set(c, { clipPath: "inset(0% 0% 100% 0%)" });
+      gsap.set(mark(), { clearProps: "transform,opacity" });
+    }
+    document.documentElement.classList.remove("has-curtain");
+    window.clearTimeout(failsafeRef.current);
+    navigatingRef.current = false;
+    lenisRef.current?.start();
+  }, [pathname]);
 
   // Delegated smooth-scroll for same-page hash links (core.js initLinks).
   useEffect(() => {
