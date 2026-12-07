@@ -32,6 +32,20 @@ export function useEntrance({ intro, scroll, loader = false }: EntranceConfig) {
     const reduce = prefersReducedMotion();
     let killed = false;
 
+    // The logo loader is a first-visit thing. Coming back to the home page
+    // later (back button, a link) must not replay it — drop it before paint.
+    let runIntroLoader = loader;
+    if (loader) {
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("loader-seen") === "1";
+      } catch {}
+      if (seen) {
+        document.querySelector(".loader")?.remove();
+        runIntroLoader = false;
+      }
+    }
+
     const ctx = gsap.context(() => {
       // Split headings synchronously so intro()/scroll() can target .char
       document
@@ -65,12 +79,19 @@ export function useEntrance({ intro, scroll, loader = false }: EntranceConfig) {
           }
         };
 
-        if (entering || !loader || reduce) {
+        if (entering || !runIntroLoader || reduce) {
           document.querySelector(".loader")?.remove();
+          // The curtain is shared by every page, so its uncover must NOT be
+          // recorded in this page's context: ctx.revert() on unmount would
+          // roll it back to "covering" and the next page (browser back/forward
+          // skips cover()) would sit behind a black "YA." screen forever.
+          if (entering) ctx.ignore(() => curtainOut());
           const tl = gsap.timeline({ onStart: done });
-          if (entering) tl.add(curtainOut());
-          if (intro) tl.add(intro(), entering ? "-=0.6" : 0);
+          if (intro) tl.add(intro(), entering ? 0.7 : 0);
         } else {
+          try {
+            sessionStorage.setItem("loader-seen", "1");
+          } catch {}
           runLoader(intro, done);
         }
         ScrollTrigger.refresh();
