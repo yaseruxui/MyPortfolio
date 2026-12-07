@@ -21,4 +21,8 @@ export const NDA_CONTENT: Record<string, NdaItem> = {
     link: "https://www.figma.com/replace-me",
     file: "nda-fintech-app.webp",
   },
+  "nda-affiliates-app": {
+    link: "https://www.figma.com/design/TZXieAXcpSYtAecurt0Rnd/",
+    file: "nda-affiliates-app.webp",
+  },
 };
