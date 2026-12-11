@@ -74,7 +74,6 @@ export function Contact() {
               </a>
             ))}
           </div>
-          <span className="contact__reply mono">{t("reply")}</span>
         </div>
       </div>
     </section>
