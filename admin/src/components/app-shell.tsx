@@ -2,13 +2,15 @@ import { Button } from '@/components/ui/button';
 import { SITE_URL, supabase } from '@/lib/supabase';
 import { useAppearance } from '@/lib/appearance';
 import { cn } from '@/lib/utils';
-import { ExternalLink, FolderKanban, LayoutDashboard, LogOut, Menu, Monitor, Moon, Sun, X } from 'lucide-react';
+import { BadgeCheck, ExternalLink, FolderKanban, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Monitor, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 const nav = [
     { title: 'نظرة عامة', to: '/', icon: LayoutDashboard, end: true },
     { title: 'المشاريع', to: '/projects', icon: FolderKanban, end: false },
+    { title: 'شعارات العملاء', to: '/clients', icon: BadgeCheck, end: false },
+    { title: 'آراء العملاء', to: '/testimonials', icon: MessageSquareQuote, end: false },
 ];
 
 function Logo() {

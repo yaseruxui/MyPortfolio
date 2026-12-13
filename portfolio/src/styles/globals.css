@@ -639,5 +639,5 @@ html[dir="rtl"] .clients__track { animation-direction: reverse; }
   .clients__viewport { -webkit-mask-image: none; mask-image: none; padding-inline: var(--gutter); }
   .clients__track { animation: none; width: auto; }
   .clients__list { flex-wrap: wrap; justify-content: center; padding: 0; }
-  .clients__list[aria-hidden] { display: none; }
+  .clients__list[aria-hidden], .clients__item[aria-hidden] { display: none; }
 }

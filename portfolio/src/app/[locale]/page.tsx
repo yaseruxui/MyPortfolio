@@ -20,6 +20,8 @@ import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { HomeMotion } from "@/components/sections/HomeMotion";
 import { caseStudies, getProjects } from "@/content/projects";
+import { getClients } from "@/content/clients";
+import { getTestimonials } from "@/content/testimonials";
 
 export async function generateMetadata({
   params,
@@ -41,7 +43,8 @@ export default async function HomePage({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "meta" });
-  const stories = caseStudies(await getProjects());
+  const [projects, clients, testimonials] = await Promise.all([getProjects(), getClients(), getTestimonials()]);
+  const stories = caseStudies(projects);
 
   const personLd = {
     "@context": "https://schema.org",
@@ -64,9 +67,9 @@ export default async function HomePage({
         <Marquee />
         <About />
         <Work caseStudies={stories} />
-        <Clients />
+        <Clients clients={clients} />
         <Process />
-        <Testimonials />
+        <Testimonials items={testimonials} />
         <Faq />
         <Contact />
       </main>

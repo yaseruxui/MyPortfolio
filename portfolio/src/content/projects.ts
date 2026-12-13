@@ -1,34 +1,23 @@
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 import type { Project, Locale } from "@/types/content";
+import { dbSelect } from "@/lib/db";
 import fallback from "./projects.json";
+
+/** How many case studies the home "Selected work" story tells; the rest are
+    on /work. The story pins one project per scroll step, so keep it short. */
+const HOME_STORY_COUNT = 5;
 
 /**
  * Projects come from the Supabase database the admin dashboard (../admin)
  * edits. Pages read it on every request (no cache), so a publish shows up on
  * the next page load without a new build. If the database can't be reached, the copy bundled in
  * projects.json is used so the site never goes blank.
- *
- * The URL and publishable key are public by design; Row Level Security only
- * lets visitors read projects that aren't hidden.
  */
-const SUPABASE_URL = process.env.SUPABASE_URL || "https://dugaveklgmyejuiynsao.supabase.co";
-const SUPABASE_KEY = process.env.SUPABASE_KEY || "sb_publishable_t7oyBFGmMF087G6dyGynWQ_98Ef4ZxL";
-
-/** How many case studies the home "Selected work" story tells; the rest are
-    on /work. The story pins one project per scroll step, so keep it short. */
-const HOME_STORY_COUNT = 5;
-
 async function fromDatabase(): Promise<Project[]> {
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/projects?select=slug,data&hidden=eq.false&order=position.asc,slug.asc`,
-    {
-      headers: { apikey: SUPABASE_KEY },
-      cache: "no-store",
-    },
+  const rows = await dbSelect<{ slug: string; data: Project }>(
+    "projects?select=slug,data&hidden=eq.false&order=position.asc,slug.asc",
   );
-  if (!res.ok) throw new Error(`projects: ${res.status} ${await res.text()}`);
-  const rows = (await res.json()) as { slug: string; data: Project }[];
   return rows.map((r) => ({ ...r.data, slug: r.slug }));
 }
 
