@@ -29,8 +29,8 @@ async function prepare(file: File): Promise<Blob> {
 
 const EXT: Record<string, string> = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/svg+xml': 'svg', 'image/gif': 'gif' };
 
-/** Uploads to Storage (work/<slug>/<name>-<random>.<ext>) and returns the public URL. */
-export async function uploadImage(file: File, slug: string): Promise<string> {
+/** Uploads to Storage (<folder>/<name>-<random>.<ext>, folder defaults to work/<slug>) and returns the public URL. */
+export async function uploadImage(file: File, slug: string, folder = `work/${slug}`): Promise<string> {
     const blob = await prepare(file);
     const type = blob.type || file.type;
     const ext = EXT[type];
@@ -42,7 +42,7 @@ export async function uploadImage(file: File, slug: string): Promise<string> {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '')
             .slice(0, 40) || 'image';
-    const path = `work/${slug}/${base}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const path = `${folder}/${base}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: type, cacheControl: '31536000' });
     if (error) throw new Error(error.message);
     return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;

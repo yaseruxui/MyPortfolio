@@ -193,6 +193,10 @@
     "ctaBtn": "Request similar work",
     "ctaWa": "Hi Yaser, I liked your «{title}» project and would like something similar."
   },
+  "clients": {
+    "label": "Trusted by",
+    "title": "Brands and companies I've designed identities and digital products for."
+  },
   "testimonials": {
     "label": "Testimonials",
     "t1": "What clients",

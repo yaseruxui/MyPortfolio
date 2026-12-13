@@ -7,6 +7,8 @@ import Dashboard from '@/pages/dashboard';
 import Login from '@/pages/login';
 import ProjectEdit from '@/pages/project-edit';
 import ProjectsIndex from '@/pages/projects-index';
+import Clients from '@/pages/clients';
+import Testimonials from '@/pages/testimonials';
 import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -38,6 +40,8 @@ function Pages() {
             <Route path="/projects" element={<ProjectsIndex />} />
             <Route path="/projects/new" element={<ProjectEdit key="new" />} />
             <Route path="/projects/:slug" element={<ProjectEdit />} />
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/testimonials" element={<Testimonials />} />
             <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );
