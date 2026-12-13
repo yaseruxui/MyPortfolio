@@ -1,0 +1,16 @@
+[
+  { "name": { "ar": "دال", "en": "Dal" }, "logo": "images/clients/dal.webp" },
+  { "name": { "ar": "مركز فكرة", "en": "Fekra Center" }, "logo": "images/clients/fekra.webp" },
+  { "name": { "ar": "منتجع روز", "en": "Rose Resort" }, "logo": "images/clients/rose-resort.webp" },
+  { "name": { "ar": "الأنظمة المائية", "en": "Water Systems" }, "logo": "images/clients/water-systems.webp" },
+  { "name": { "ar": "سمراوي", "en": "Samrawi" }, "logo": "images/clients/samrawi.webp" },
+  { "name": { "ar": "لمسة حبر", "en": "Lamset Hebr" }, "logo": "images/clients/lamset-hebr.webp" },
+  { "name": { "ar": "زوفا شيك", "en": "Zofa Chic" }, "logo": "images/clients/zofa-chic.webp" },
+  { "name": { "ar": "مدارس إثراء", "en": "Ethraa Schools" }, "logo": "images/clients/ethraa-schools.webp" },
+  { "name": { "ar": "نوباتيا", "en": "Nobatia" }, "logo": "images/clients/nobatia.webp" },
+  { "name": { "ar": "SAPI", "en": "SAPI" }, "logo": "images/clients/sapi.webp" },
+  { "name": { "ar": "Hevera", "en": "Hevera" }, "logo": "images/clients/hevera.webp" },
+  { "name": { "ar": "NoorPay", "en": "NoorPay" }, "logo": "images/clients/noorpay.webp" },
+  { "name": { "ar": "DIGSEC", "en": "DIGSEC" }, "logo": "images/clients/digsec.webp" },
+  { "name": { "ar": "Maestros", "en": "Maestros" }, "logo": "images/clients/maestros.webp" }
+]

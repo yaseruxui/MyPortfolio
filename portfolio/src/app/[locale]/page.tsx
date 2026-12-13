@@ -13,6 +13,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { About } from "@/components/sections/About";
 import { Work } from "@/components/sections/Work";
+import { Clients } from "@/components/sections/Clients";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
@@ -63,6 +64,7 @@ export default async function HomePage({
         <Marquee />
         <About />
         <Work caseStudies={stories} />
+        <Clients />
         <Process />
         <Testimonials />
         <Faq />
