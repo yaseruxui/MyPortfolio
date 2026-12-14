@@ -19,6 +19,7 @@ export const FILM_SCENES: FilmScene[] = [
     id: "brief",
     accent: "#FF5B2E",
     still: "/film/scene-01.jpg",
+    connector: "/film/clip-1-2.mp4",
     copy: {
       en: {
         label: "The brief",
