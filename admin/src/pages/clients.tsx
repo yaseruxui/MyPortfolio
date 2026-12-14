@@ -48,7 +48,7 @@ const cfg: CollectionConfig<ClientData> = {
                 <Field label="اسم العميل (إنجليزي)">
                     <Input dir="ltr" value={d.name.en} onChange={(e) => set({ ...d, name: { ...d.name, en: e.target.value } })} placeholder="e.g. Lamset Hebr" />
                 </Field>
-                <p className="text-muted-foreground text-xs">بالموقع الشعار بيظهر رمادي على خلفية فاتحة، وبيرجع لألوانه الأصلية لما الزائر يمرّر الماوس عليه.</p>
+                <p className="text-muted-foreground text-xs">بالموقع الشعار بيظهر بلون فاتح موحّد على كرت داكن عشان يناسب الموقع، فأي شعار ملوّن أو أسود بيمشي.</p>
             </div>
         </div>
     ),
