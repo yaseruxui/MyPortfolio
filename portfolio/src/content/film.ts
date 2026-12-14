@@ -18,7 +18,7 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "brief",
     accent: "#FF5B2E",
-    still: "/film/scene-01.svg",
+    still: "/film/scene-01.jpg",
     copy: {
       en: {
         label: "The brief",
@@ -39,7 +39,8 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "discovery",
     accent: "#2E6BFF",
-    still: "/film/scene-02.svg",
+    still: "/film/scene-02.jpg",
+    connector: "/film/clip-2-3.mp4",
     copy: {
       en: {
         label: "Discovery",
@@ -60,7 +61,8 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "wireframes",
     accent: "#6B6B6B",
-    still: "/film/scene-03.svg",
+    still: "/film/scene-03.jpg",
+    connector: "/film/clip-3-4.mp4",
     copy: {
       en: {
         label: "Wireframes",
@@ -81,7 +83,8 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "design",
     accent: "#B14DFF",
-    still: "/film/scene-04.svg",
+    still: "/film/scene-04.jpg",
+    connector: "/film/clip-4-5.mp4",
     copy: {
       en: {
         label: "UI design",
@@ -102,7 +105,8 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "prototype",
     accent: "#00A870",
-    still: "/film/scene-05.svg",
+    still: "/film/scene-05.jpg",
+    connector: "/film/clip-5-6.mp4",
     copy: {
       en: {
         label: "Prototype",
@@ -123,7 +127,7 @@ export const FILM_SCENES: FilmScene[] = [
   {
     id: "launch",
     accent: "#FFB000",
-    still: "/film/scene-06.svg",
+    still: "/film/scene-06.jpg",
     copy: {
       en: {
         label: "Go live",
