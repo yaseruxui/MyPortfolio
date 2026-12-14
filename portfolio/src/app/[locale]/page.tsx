@@ -8,20 +8,9 @@ import { CV } from "@/content/cv";
 import type { Locale } from "@/types/content";
 import { img } from "@/utils/img";
 import { SITE_URL, alternatesFor } from "@/lib/site-url";
-import { Loader } from "@/components/fx/Loader";
-import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
-import { About } from "@/components/sections/About";
-import { Work } from "@/components/sections/Work";
-import { Clients } from "@/components/sections/Clients";
-import { Process } from "@/components/sections/Process";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Faq } from "@/components/sections/Faq";
-import { Contact } from "@/components/sections/Contact";
-import { HomeMotion } from "@/components/sections/HomeMotion";
-import { caseStudies, getProjects } from "@/content/projects";
-import { getClients } from "@/content/clients";
-import { getTestimonials } from "@/content/testimonials";
+import { ScrollFilm } from "@/components/film/ScrollFilm";
+import { AfterFilm } from "@/components/film/AfterFilm";
+import { getProjects } from "@/content/projects";
 
 export async function generateMetadata({
   params,
@@ -43,8 +32,7 @@ export default async function HomePage({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "meta" });
-  const [projects, clients, testimonials] = await Promise.all([getProjects(), getClients(), getTestimonials()]);
-  const stories = caseStudies(projects);
+  const projects = await getProjects();
 
   const personLd = {
     "@context": "https://schema.org",
@@ -61,19 +49,10 @@ export default async function HomePage({
 
   return (
     <>
-      <Loader />
       <main id="top">
-        <Hero />
-        <Marquee />
-        <About />
-        <Work caseStudies={stories} />
-        <Clients clients={clients} />
-        <Process />
-        <Testimonials items={testimonials} />
-        <Faq />
-        <Contact />
+        <ScrollFilm ctaHref="#contact" workHref="#work" />
+        <AfterFilm locale={locale as Locale} projects={projects} />
       </main>
-      <HomeMotion />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}

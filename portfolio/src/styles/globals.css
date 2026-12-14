@@ -25,6 +25,7 @@
 @import "./app.css";
 @import "./case.css";
 @import "./cv.css";
+@import "./film.css";
 
 /* ---- additions (new markup only; do not alter the imports above) ---- */
 /* "View all work" CTA under the home work grid */
