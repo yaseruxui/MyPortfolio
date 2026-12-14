@@ -461,6 +461,3 @@ function injectCSS() {
   document.head.appendChild(style);
 }
 
-// Expose for module + global use.
-if (typeof module !== 'undefined' && module.exports) module.exports = { mountScrollWorld };
-if (typeof window !== 'undefined') window.mountScrollWorld = mountScrollWorld;
