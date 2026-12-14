@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import type { Locale } from "@/types/content";
 import { FILM_SCENES } from "@/content/film";
 import { mountScrollWorld } from "./scrub-engine";
+import { useMotion } from "@/components/fx/MotionProvider";
+
+/** Autoplay runs the whole film in about this many seconds. */
+const PLAY_SECONDS = 48;
 
 /**
  * The scroll film: scroll position drives a pre-rendered camera flight through
@@ -14,6 +18,59 @@ import { mountScrollWorld } from "./scrub-engine";
 export function ScrollFilm({ ctaHref, workHref }: { ctaHref: string; workHref: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const locale = useLocale() as Locale;
+  const { scrollTo, getLenis } = useMotion();
+  const [playing, setPlaying] = useState(false);
+  const [inFilm, setInFilm] = useState(true);
+
+  /** End of the film track in page pixels (where the sections after it begin). */
+  const filmEnd = () => {
+    const track = ref.current?.querySelector<HTMLElement>(".sw-track");
+    if (!track || !track.offsetHeight) return Infinity;
+    return track.getBoundingClientRect().top + window.scrollY + track.offsetHeight - window.innerHeight;
+  };
+
+  useEffect(() => {
+    const onScroll = () => setInFilm(window.scrollY < filmEnd() - 4);
+    onScroll();
+    const t = window.setTimeout(onScroll, 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const toggle = () => {
+    const lenis = getLenis();
+    if (playing) {
+      if (lenis) { lenis.stop(); lenis.start(); }
+      setPlaying(false);
+      return;
+    }
+    const end = filmEnd();
+    if (!Number.isFinite(end)) return;
+    let from = window.scrollY;
+    if (from >= end - 4) { from = 0; window.scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true, force: true }); }
+    const duration = (PLAY_SECONDS * (end - from)) / Math.max(1, end);
+    setPlaying(true);
+    scrollTo(end, { duration, easing: (t: number) => t, force: true, onComplete: () => setPlaying(false) });
+  };
+
+  // stop autoplay as soon as the visitor scrolls by hand
+  useEffect(() => {
+    if (!playing) return;
+    const stop = () => setPlaying(false);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    return () => {
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, [playing]);
 
   useEffect(() => {
     const host = ref.current;
@@ -54,5 +111,22 @@ export function ScrollFilm({ ctaHref, workHref }: { ctaHref: string; workHref: s
     return () => destroy?.();
   }, [locale, ctaHref, workHref]);
 
-  return <div ref={ref} className="film" aria-label={locale === "ar" ? "فيلم مراحل العمل" : "Workflow film"} />;
+  const label = playing
+    ? locale === "ar" ? "إيقاف" : "Pause"
+    : locale === "ar" ? "شغّل الفيلم" : "Play film";
+
+  return (
+    <>
+      <div ref={ref} className="film" aria-label={locale === "ar" ? "فيلم مراحل العمل" : "Workflow film"} />
+      <button
+        type="button"
+        className={`film-play${playing ? " is-playing" : ""}${inFilm ? "" : " is-hidden"}`}
+        onClick={toggle}
+        aria-pressed={playing}
+      >
+        <span className="film-play__icon" aria-hidden="true" />
+        <span>{label}</span>
+      </button>
+    </>
+  );
 }

@@ -4,9 +4,9 @@
    .after holds the sections that follow it, on a light "paper" theme.
    ========================================================= */
 .film {
-  --sw-bg: #f3efe7;
-  --sw-ink: #141414;
-  --sw-ink-soft: #6b665d;
+  --sw-bg: #0b0b0c;
+  --sw-ink: #f3efe7;
+  --sw-ink-soft: #a7a196;
   --sw-accent: #ff5b2e;
   --sw-font-display: var(--f-display);
   --sw-font-body: var(--f-display);
@@ -26,15 +26,15 @@ html[lang="ar"] .film .sw-copy__eyebrow { letter-spacing: 0; text-transform: non
 
 /* ---------- after the film ---------- */
 .after {
-  --paper: #f3efe7;
-  --ink: #141414;
-  --ink-soft: #6b665d;
-  --rule: rgba(20, 20, 20, 0.12);
+  --paper: #0b0b0c;
+  --ink: #f3efe7;
+  --ink-soft: #a7a196;
+  --rule: rgba(243, 239, 231, 0.12);
   --hot: #ff5b2e;
   position: relative; z-index: 45; /* above the fixed film stage, below the header */
   background: var(--paper); color: var(--ink);
   border-radius: 28px 28px 0 0;
-  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.5);
 }
 .after__sec { padding: clamp(80px, 12vw, 160px) var(--gutter); border-top: 1px solid var(--rule); }
 .after__sec:first-child { border-top: 0; }
@@ -51,7 +51,7 @@ html[lang="ar"] .after__title { line-height: 1.2; }
 
 /* about */
 .after-about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.after-about__photo { aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #ddd6c8; }
+.after-about__photo { aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #1a1a1b; }
 .after-about__photo img { width: 100%; height: 100%; object-fit: cover; }
 .after-about__lead { margin-top: 28px; font-weight: 700; font-size: 18px; }
 .after-about__body { margin-top: 12px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; color: var(--ink-soft); max-width: 52ch; }
@@ -62,7 +62,7 @@ html[lang="ar"] .after__title { line-height: 1.2; }
 /* work */
 .after-work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
 .after-card { display: block; }
-.after-card__img { display: block; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #e4ddd0; }
+.after-card__img { display: block; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #1a1a1b; }
 .after-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
 .after-card:hover .after-card__img img { transform: scale(1.04); }
 .after-card__meta { display: flex; align-items: baseline; gap: 14px; margin-top: 16px; }
@@ -75,19 +75,19 @@ html[lang="ar"] .after__title { line-height: 1.2; }
 .after-skills__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
 .after-skills__cols h3 { font-size: 15px; font-weight: 500; color: var(--ink-soft); margin-bottom: 16px; }
 .after-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.after-chips li { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; font-weight: 500; }
+.after-chips li { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--rule); background: #161617; font-weight: 500; }
 
 /* CTA */
-.after-cta { background: var(--ink); color: var(--paper); text-align: center; border-top: 0; padding-block: clamp(110px, 16vw, 220px); }
+.after-cta { background: #141415; color: var(--ink); text-align: center; border-top: 0; padding-block: clamp(110px, 16vw, 220px); }
 .after-cta .after__label { color: #a7a196; }
 .after-cta__title { font-size: clamp(44px, 8vw, 132px); font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; max-width: 14ch; margin-inline: auto; }
 html[lang="ar"] .after-cta__title { line-height: 1.15; }
 .after-cta__body { margin: 28px auto 0; max-width: 50ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; color: #b9b3a8; }
 .after-cta__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
 .after-btn { padding: 16px 28px; border-radius: 999px; border: 1px solid rgba(243, 239, 231, 0.3); font-weight: 700; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-.after-btn:hover { border-color: var(--paper); }
+.after-btn:hover { border-color: var(--ink); }
 .after-btn--primary { background: var(--hot); border-color: var(--hot); color: #fff; }
-.after-btn--primary:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.after-btn--primary:hover { background: var(--ink); border-color: var(--ink); color: #0b0b0c; }
 .after-cta__mail { display: inline-block; margin-top: 36px; color: #a7a196; border-bottom: 1px solid currentColor; }
 
 @media (max-width: 860px) {
@@ -99,3 +99,33 @@ html[lang="ar"] .after-cta__title { line-height: 1.15; }
 
 /* the footer follows the film page too: lift it over the fixed film stage */
 body:has(.film) .footer { z-index: 45; background: var(--bg); }
+
+/* film copy reads light on the dark fade */
+.film .sw-copy__body { color: #cfc9be; }
+
+/* play button: runs the film by itself (auto-scroll), any manual scroll stops it */
+.film-play {
+  position: fixed; z-index: 60; bottom: clamp(18px, 4vh, 36px); left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 22px 12px 14px; border-radius: 999px;
+  background: rgba(11, 11, 12, 0.72); color: #f3efe7; border: 1px solid rgba(243, 239, 231, 0.18);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font: 700 15px/1 var(--f-display); cursor: pointer;
+  transition: opacity 0.35s, transform 0.35s, background 0.25s;
+}
+.film-play:hover { background: rgba(255, 91, 46, 0.92); border-color: transparent; }
+.film-play.is-hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(12px); }
+.film-play__icon {
+  width: 34px; height: 34px; border-radius: 50%; background: #ff5b2e; position: relative; flex: none;
+}
+.film-play:hover .film-play__icon { background: #0b0b0c; }
+.film-play__icon::before {
+  content: ""; position: absolute; left: 13px; top: 10px;
+  border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff;
+}
+.film-play.is-playing .film-play__icon::before {
+  left: 11px; top: 11px; width: 4px; height: 12px; border: 0; background: #fff; box-shadow: 8px 0 0 #fff;
+}
+[dir="rtl"] .film-play { padding: 12px 14px 12px 22px; }
+.film .sw-hint { display: none; }
+.film .sw-route__label { background: rgba(11, 11, 12, 0.78); color: #f3efe7; }
