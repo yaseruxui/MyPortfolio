@@ -90,10 +90,10 @@ async function portrait() {
         float z=texture2D(dep,u).r; vec2 q=u-look*(z-.55)*.022;
         vec4 a=texture2D(map,q); vec3 n=normalize(texture2D(nor,q).xyz*2.-1.);
         vec3 P=vec3(w.xy,w.z+z*.9); vec3 L=lp-P; float d2=dot(L,L); L=normalize(L);
-        float lit=pow(clamp(dot(n,L)*.85+.15,0.,1.),1.25)/(1.+d2*.16);
+        float lit=clamp(dot(normalize(n*vec3(.62,.62,1.)),L)*.72+.28,0.,1.)/(1.+d2*.16);
         float rim=pow(1.-clamp(n.z,0.,1.),1.6)*smoothstep(-.2,.7,-n.x*.8+n.y*.6);
         vec3 al=pow(a.rgb,vec3(1.22));
-        vec3 c=al*(.045+lc*lit*2.35*k)+rc*rim*.55*(.25+.75*k);
+        vec3 c=al*(.045+lc*lit*2.05*k)+rc*rim*.55*(.25+.75*k);
         float f=smoothstep(.0,.3,q.y);
         gl_FragColor=vec4(c*mix(.15,1.,f),a.a*smoothstep(0.,.12,q.y)*smoothstep(1.,.8,q.x)*smoothstep(0.,.03,q.x));
       }`,
@@ -215,7 +215,7 @@ async function start() {
     const fx = s < 2 ? 0.14 : tall ? 0 : -H * asp * 0.24;
     face.position.set(fx * (tall ? 0.6 : 1), (tall ? -H * 0.045 : -H / 2 + ph / 2 - H * 0.02) + out * (out > 0 ? 1.6 : 2.4), 0);
     const fu = face.material.uniforms;
-    fu.k.value = on * (1 - Math.abs(out)) ** 2; fu.lc.value.copy(lc); fu.rc.value.copy(rc).multiplyScalar(2.2 * (1 - Math.abs(out))); fu.lp.value.copy(lamp); fu.look.value.copy(look);
+    fu.k.value = on * (1 - Math.abs(out)) ** 2; fu.lc.value.copy(lc); fu.rc.value.copy(rc).multiplyScalar(2.2 * (1 - Math.abs(out))); fu.lp.value.copy(lamp); fu.lp.value.x = Math.max(lamp.x, -0.7); // the photo is lit from the right, so the lamp never crosses far over fu.look.value.copy(look);
 
     const wordUp = (m, o, x, y, k = 1) => {
       m.position.x = x + look.x * -0.07; m.position.y = y + o * 5.4 + look.y * -0.04;
