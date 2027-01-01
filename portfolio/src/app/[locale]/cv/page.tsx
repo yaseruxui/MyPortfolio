@@ -46,7 +46,7 @@ export default async function CvPage({
       </div>
 
       <main id="cv">
-        <section className="cv-hero">
+        <section className="cv-hero on-pink">
           <TransitionLink href="/" className="cv-back link-roll">
             <span data-text={`${back} ${c.back}`}>
               {back} {c.back}
@@ -55,7 +55,7 @@ export default async function CvPage({
           <div className="cv-hero__main">
             <div className="cv-hero__photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(SITE.portrait, 700)} alt={c.name} />
+              <img src={"/images/yaser-duo.webp"} alt={c.name} />
             </div>
             <div className="cv-hero__text">
               <span className="cv-kicker mono">{c.role}</span>

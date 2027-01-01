@@ -23,8 +23,9 @@ interface MotionContextValue {
   scrollTo: (target: string | number | HTMLElement, opts?: object) => void;
   /** navigate to a locale-agnostic href (e.g. "/work/meetx", "/#work") */
   navigate: (href: string) => void;
-  /** toggle between ar/en on the current page, with the curtain */
-  switchLocale: () => void;
+  /** toggle between ar/en on the current page, with the curtain unless `instant`
+      (the hero seam already shows the other language full screen) */
+  switchLocale: (opts?: { instant?: boolean }) => void;
   /** play the curtain cover, then run `action` */
   cover: (action: () => void) => void;
   getLenis: () => Lenis | null;
@@ -53,23 +54,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     const lenis = new Lenis({ lerp: 0.085 });
     lenisRef.current = lenis;
-
-    let lastY = 0;
-    lenis.on("scroll", () => {
-      const y =
-        (lenis as unknown as { animatedScroll?: number }).animatedScroll ??
-        window.scrollY;
-      // scroll-up drives the bottom fade: only while scrolling up, and not
-      // near the top (so it never covers the hero on first load)
-      if (y > lastY + 2) {
-        html.classList.add("scroll-down");
-        html.classList.remove("scroll-up");
-      } else if (y < lastY - 2) {
-        html.classList.remove("scroll-down");
-        html.classList.toggle("scroll-up", y > 120);
-      }
-      lastY = y;
-    });
 
     const update = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(update);
@@ -169,10 +153,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     [cover, router, locale, pathname, scrollTo],
   );
 
-  const switchLocale = useCallback(() => {
+  const switchLocale = useCallback(({ instant = false }: { instant?: boolean } = {}) => {
     const next = locale === "ar" ? "en" : "ar";
     const bare = stripLocale(pathname);
-    cover(() => router.push(localizeHref(bare, next)));
+    const go = () => router.push(localizeHref(bare, next));
+    if (instant) go();
+    else cover(go);
   }, [cover, router, locale, pathname]);
 
   // Reset the navigation guard once the new route has mounted.

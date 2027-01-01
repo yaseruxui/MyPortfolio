@@ -8,7 +8,7 @@ export function SiteFooter() {
   const { scrollTo } = useMotion();
 
   return (
-    <footer className="footer mono">
+    <footer className="footer on-blue">
       <span>{t("rights")}</span>
       <a
         href="#top"

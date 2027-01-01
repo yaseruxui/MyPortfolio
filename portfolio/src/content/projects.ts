@@ -4,9 +4,8 @@ import type { Project, Locale } from "@/types/content";
 import { dbSelect } from "@/lib/db";
 import fallback from "./projects.json";
 
-/** How many case studies the home "Selected work" story tells; the rest are
-    on /work. The story pins one project per scroll step, so keep it short. */
-const HOME_STORY_COUNT = 5;
+/** How many case studies the home work index lists; the rest are on /work. */
+const HOME_WORK_COUNT = 6;
 
 /**
  * Projects come from the Supabase database the admin dashboard (../admin)
@@ -33,8 +32,8 @@ export const getProjects = cache(async (): Promise<Project[]> => {
 });
 
 /** Projects that have a full case study, in site order — the first
-    HOME_STORY_COUNT make up the home "Selected work" story. */
-export const caseStudies = (list: Project[]) => list.filter((p) => p.study).slice(0, HOME_STORY_COUNT);
+    HOME_WORK_COUNT make up the home work index. */
+export const caseStudies = (list: Project[]) => list.filter((p) => p.study).slice(0, HOME_WORK_COUNT);
 
 /** Every project that gets its own /work/<slug> page. NDA projects are left
     out: their card stays behind the password gate instead. */

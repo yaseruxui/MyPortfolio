@@ -17,7 +17,6 @@ export function Faq() {
   return (
     <section className="faq" id="faq">
       <div className="faq__head">
-        <span className="label mono">{t("label")}</span>
         <h2 className="section-title">
           <SplitText className="js-split" text={t("t1")} />{" "}
           <SplitText as="em" className="serif neon js-split" text={t("t2")} />
@@ -35,9 +34,6 @@ export function Faq() {
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? -1 : i)}
               >
-                <span className="faq__n mono">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="faq__qt">{it.q}</span>
                 <span className="faq__icon" aria-hidden="true" />
               </button>

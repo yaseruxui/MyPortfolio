@@ -9,16 +9,16 @@ export default function RootNotFound() {
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#07070a",
-          color: "#ecebe6",
+          background: "#2418e8",
+          color: "#ffc4dc",
           fontFamily: "system-ui, sans-serif",
           textAlign: "center",
         }}
       >
         <main>
-          <p style={{ fontSize: 96, fontWeight: 700, margin: 0, color: "#00ffc6" }}>404</p>
+          <p style={{ fontSize: 96, fontWeight: 700, margin: 0, color: "#ffffff" }}>404</p>
           <h1 style={{ fontSize: 22, fontWeight: 500 }}>الصفحة غير موجودة · Page not found</h1>
-          <a href="/" style={{ color: "#00ffc6" }}>
+          <a href="/" style={{ color: "#ffffff" }}>
             العودة للرئيسية · Back home
           </a>
         </main>

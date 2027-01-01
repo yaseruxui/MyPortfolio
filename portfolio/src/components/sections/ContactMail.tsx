@@ -8,7 +8,7 @@ export function ContactMail({
   labels,
 }: {
   email: string;
-  labels: { hi: string; copy: string; copied: string };
+  labels: { copy: string; copied: string };
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -43,7 +43,7 @@ export function ContactMail({
 
   return (
     <div className="cmail">
-      <a href={`mailto:${email}`} className="cmail__link" dir="ltr" data-cursor-label={labels.hi}>
+      <a href={`mailto:${email}`} className="cmail__link" dir="ltr">
         {email}
       </a>
       <button

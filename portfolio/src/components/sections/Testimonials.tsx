@@ -16,7 +16,6 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
     <section className="tms" id="testimonials">
       <div className="tm-head">
-        <span className="label mono">{t("label")}</span>
         <h2 className="section-title">
           <SplitText className="js-split" text={t("t1")} />{" "}
           <SplitText as="em" className="serif neon js-split" text={t("t2")} />

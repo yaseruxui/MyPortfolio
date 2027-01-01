@@ -4,14 +4,8 @@
     "title": "Yaser — UX/UI Designer",
     "desc": "UX/UI designer crafting digital products that feel inevitable."
   },
-  "loader": {
-    "a": "Portfolio ©2026",
-    "b": "Loading experience"
-  },
   "nav": {
     "work": "Work",
-    "about": "About",
-    "process": "Process",
     "contact": "Contact",
     "cv": "Résumé",
     "status": "Available for projects",
@@ -19,60 +13,11 @@
     "close": "Close menu",
     "reach": "Get in touch",
     "follow": "Follow",
-    "lang": "عربي"
+    "lang": "عربي",
+    "flip": "Approach"
   },
   "cursor": {
-    "view": "View",
-    "hi": "Say hi",
-    "next": "Next"
-  },
-  "hero": {
-    "l1": "Hello",
-    "l2": "I'm Yaser",
-    "intro": "I design digital products that feel <em class=\"serif\">inevitable</em> — clear systems, sharp interfaces and motion with intent.",
-    "scroll": "SCROLL TO EXPLORE · SCROLL TO EXPLORE · ",
-    "scrollLabel": "Scroll",
-    "ctaWork": "View my work"
-  },
-  "marquee": [
-    "Product Design",
-    "Design Systems",
-    "UX Research",
-    "Prototyping",
-    "Motion",
-    "Web & Mobile"
-  ],
-  "marqueeHighlight": "AI Products",
-  "about": {
-    "label": "About",
-    "text": "A UX/UI designer with <b>6+ years</b> designing mobile apps, web apps, systems <b>and AI-powered products.</b>I've helped products across more than one country grow through clear experiences that serve users and business goals — from research and idea to the last detail in the interface.",
-    "s": [
-      "+ Years designing",
-      "Shipped products",
-      "Countries served"
-    ],
-    "metrics": [
-      {
-        "value": "48",
-        "affix": "+",
-        "label": "Projects shipped"
-      },
-      {
-        "value": "6",
-        "affix": "+",
-        "label": "Years in UX/UI"
-      },
-      {
-        "value": "4",
-        "affix": "",
-        "label": "Companies worked with"
-      },
-      {
-        "value": "24",
-        "affix": "h",
-        "label": "Response time"
-      }
-    ]
+    "view": "View"
   },
   "work": {
     "label": "Selected Work",
@@ -112,57 +57,9 @@
     "allT1": "All",
     "allT2": "work"
   },
-  "process": {
-    "label": "Process",
-    "t1": "How I",
-    "t2": "work",
-    "steps": [
-      {
-        "t": "Discover",
-        "d": "Stakeholder talks, user interviews, audits and competitive analysis. Understanding the real problem before drawing a single box.",
-        "tags": [
-          "Research",
-          "Personas",
-          "Journey maps"
-        ]
-      },
-      {
-        "t": "Define",
-        "d": "Information architecture, user flows and wireframes that turn insight into structure — tested early, changed cheaply.",
-        "tags": [
-          "IA",
-          "User flows",
-          "Wireframes"
-        ]
-      },
-      {
-        "t": "Design",
-        "d": "High-fidelity interfaces, interaction details and a design system that keeps every screen consistent as the product grows.",
-        "tags": [
-          "UI",
-          "Design systems",
-          "Prototypes"
-        ]
-      },
-      {
-        "t": "Deliver",
-        "d": "Developer-ready handoff, QA with engineers and post-launch iteration driven by real usage data.",
-        "tags": [
-          "Handoff",
-          "QA",
-          "Iteration"
-        ]
-      }
-    ]
-  },
   "contact": {
-    "label": "Contact",
-    "l1": "Have an idea?",
-    "l2": "Let's make it real.",
-    "btn": "Get in touch",
     "whatsapp": "WhatsApp",
     "cv": "Download CV",
-    "reply": "I usually reply within 24 hours",
     "mailHint": "Write to me",
     "copy": "Copy",
     "copied": "Copied"
@@ -240,5 +137,36 @@
     "googlePlay": "Google Play",
     "github": "GitHub",
     "youtube": "YouTube"
+  },
+  "duo": {
+    "seam": "Drag between Arabic and English"
+  },
+  "try": {
+    "title": "Don't read about my work. Try it.",
+    "lede": "These are real screens from products I designed. Tap the phone and walk the journey yourself.",
+    "caseTitle": "Try it yourself.",
+    "caseLede": "Tap the phone and walk the journey step by step.",
+    "next": "Next: {name}",
+    "restart": "Start again",
+    "case": "Full case study",
+    "tap": "Next step"
+  },
+  "flip": {
+    "title": "Not everything flips.",
+    "text": "Translation mirrors the whole screen. Design knows what has to stay put. Flip the card and watch.",
+    "moves": "Flips",
+    "movesList": [
+      "The back arrow",
+      "Image and text order",
+      "Progress bar direction"
+    ],
+    "stays": "Stays",
+    "staysList": [
+      "The phone number",
+      "The play button",
+      "The logo"
+    ],
+    "toEn": "Flip to English",
+    "toAr": "Flip to Arabic"
   }
 }
