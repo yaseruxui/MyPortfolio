@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ياسر أحمد، النسخة الفخمة</title>
+<style>
+@font-face{font-family:"Thm Serif";font-weight:400;src:url(thmanyahserifdisplay-Regular.woff2) format("woff2")}
+@font-face{font-family:"Thm Serif";font-weight:500;src:url(thmanyahserifdisplay-Medium.woff2) format("woff2")}
+@font-face{font-family:"Thm Sans";font-weight:300;src:url(thmanyahsans-Light.woff2) format("woff2")}
+@font-face{font-family:"Thm Sans";font-weight:400;src:url(thmanyahsans-Regular.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#eee6de;--soft:#b9aea5;--g:clamp(20px,4vw,64px)}
+html{background:#050404;color:var(--ink);color-scheme:dark}
+body{font:300 19px/1.75 "Thm Sans",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+canvas{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity .6s}
+.ready canvas{opacity:1}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;gap:clamp(20px,2.6vw,40px);padding:24px var(--g);font-weight:400;font-size:17px}
+header a{padding:10px 0;opacity:.8;transition:opacity .25s}
+.me{margin-inline-end:auto;font:400 23px/1.3 "Thm Serif",serif}.at-top .me{opacity:0;pointer-events:none}
+header a:hover{opacity:1}
+main{position:relative;z-index:2}
+section{position:relative;height:210vh;pointer-events:none}
+section:first-child,section:last-child{height:100vh;height:100lvh}
+.in{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--g) clamp(36px,7vh,72px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;opacity:var(--on,0);translate:0 calc((1 - var(--on,0))*24px)}
+.live .in{pointer-events:auto}
+section:not(.live) .in{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lead{width:min(100%,350px)}
+.hero{flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important}
+.hero p:last-child{width:min(100%,300px);color:var(--soft)}
+.work{inline-size:min(100%,430px)}
+.work p{font-size:clamp(19px,1.6vw,23px);line-height:1.7}
+.work a,.end a.big{display:inline-block;margin-top:22px;padding-bottom:4px;font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+.work a:hover,.end a.big:hover{background-size:0 1px}
+.end{width:min(100%,46vw)}
+.end .big{font:400 clamp(24px,2.9vw,44px)/1.3 "Thm Serif",serif;margin:0}
+.end nav{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:26px;color:var(--soft);font-weight:400}
+.end nav a{padding:8px 0}.end nav a:hover{color:var(--ink)}
+.nogl canvas{display:none}.nogl body{background:#050404 url(yaser.webp) center bottom/auto 92vh no-repeat fixed}
+@media(max-aspect-ratio:9/10){
+body{font-size:17px}header{font-size:16px;gap:18px;padding-block:14px}
+.hero{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:4px}
+.hero p:last-child{display:none}
+.in{background:linear-gradient(transparent 62%,rgba(5,4,4,.82) 84%)}
+.end{width:100%}.end .big{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){.in{translate:none}canvas{transition:none}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header><a class="me" href="#top">ياسر أحمد</a><a href="#sekaa">الأعمال</a><a href="https://portfolio-navy-two-36mvfhc6ud.vercel.app/cv">السيرة الذاتية</a><a href="#contact">تواصل</a></header>
+<main>
+<section id="top"><div class="in hero"><h1 class="sr">ياسر أحمد</h1><p class="lead">مصمم تجربة وواجهات مستخدم من القاهرة. أصمّم تطبيقات ومنصات لشركات في الخليج.</p><p>ست سنوات في تصميم الواجهات، من أول فكرة حتى آخر شاشة.</p></div></section>
+<section id="sekaa"><div class="in"><div class="work"><h2 class="sr">سكة</h2><p>حجز العقارات والسيارات في عُمان. تطبيقان وموقع وثلاث لوحات تحكم، بأكثر من 250 شاشة.</p><a href="https://portfolio-navy-two-36mvfhc6ud.vercel.app/work/sekaa-app">شاهد المشروع</a></div></div></section>
+<section id="dhofar"><div class="in"><div class="work"><h2 class="sr">مواسم ظفار</h2><p>الموسم السياحي كاملًا في الجيب. ثلاثة تطبيقات للزوار والموظفين وأصحاب الألعاب.</p><a href="https://portfolio-navy-two-36mvfhc6ud.vercel.app/work/dhofar-seasons">شاهد المشروع</a></div></div></section>
+<section id="silana"><div class="in"><div class="work"><h2 class="sr">سلعنا</h2><p>سوق واحد يجمع المتاجر العُمانية، من أول تصفّح حتى استلام الطلب، في 66 شاشة.</p><a href="https://portfolio-navy-two-36mvfhc6ud.vercel.app/work/silana">شاهد المشروع</a></div></div></section>
+<section id="contact"><div class="in"><div class="end"><h2 class="sr">لنبدأ</h2><a class="big" dir="ltr" href="mailto:yaser.uxui@gmail.com">yaser.uxui@gmail.com</a><nav dir="ltr"><a href="https://www.behance.net/yaseruxui">Behance</a><a href="https://dribbble.com/desyaserahmed">Dribbble</a><a href="https://www.linkedin.com/in/desyaserahmed">LinkedIn</a></nav></div></div></section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
