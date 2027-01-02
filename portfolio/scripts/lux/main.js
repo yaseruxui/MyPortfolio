@@ -12,7 +12,9 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ROOM = ['#3a2a20', '#0f2f9c', '#4a1f86', '#7d6a58', '#3a2a20'].map((c) => new T.Color().setStyle(c, T.LinearSRGBColorSpace));
 const LAMP = ['#ffe0c6', '#9fc0ff', '#d9b4ff', '#ffe2c4', '#ffe0c6'].map((c) => new T.Color().setStyle(c, T.LinearSRGBColorSpace));
 
-const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { document.documentElement.classList.add('ready', 'nogl'); throw e; } // the page stays readable without 3D
 renderer.outputColorSpace = T.LinearSRGBColorSpace; // the shaders below work in display space
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.75 : 2));
 const scene = new T.Scene();
@@ -23,6 +25,10 @@ const H = 2 * 10 * Math.tan(Math.PI / 12); // world height visible at z = 0
 const loader = new T.TextureLoader();
 const aniso = renderer.capabilities.getMaxAnisotropy();
 const tex = (f) => loader.loadAsync(f).then((t) => { t.anisotropy = aniso; t.colorSpace = T.NoColorSpace; return t; });
+const cells = `float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+  /* when (0..1) this spot of the portrait lets go: fine grain, from the top down */
+  float leave(vec2 u){return clamp(.16*vn(u*vec2(5.,7.))+.30*vn(u*vec2(150.,225.))+.54*(1.-u.y)*.9+.02,0.,1.);}`;
 const noise = `float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
 
 /* ---------- studio for the metal: dark room, long softboxes ---------- */
@@ -83,9 +89,9 @@ async function portrait() {
   const [map, nor, dep] = await Promise.all([tex('yaser.webp'), tex('normal.webp'), tex('depth.webp')]);
   return new T.Mesh(new T.PlaneGeometry(1024 / 1536, 1), new T.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { map: { value: map }, nor: { value: nor }, dep: { value: dep }, lp: { value: new T.Vector3() }, lc: { value: new T.Color() }, rc: { value: new T.Color() }, k: { value: 0 }, look: { value: new T.Vector2() } },
+    uniforms: { map: { value: map }, nor: { value: nor }, dep: { value: dep }, lp: { value: new T.Vector3() }, lc: { value: new T.Color() }, rc: { value: new T.Color() }, k: { value: 0 }, dis: { value: 0 }, look: { value: new T.Vector2() } },
     vertexShader: `varying vec2 u; varying vec3 w; void main(){u=uv; vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p;}`,
-    fragmentShader: `varying vec2 u; varying vec3 w; uniform sampler2D map,nor,dep; uniform vec3 lp,lc,rc; uniform float k; uniform vec2 look;
+    fragmentShader: `varying vec2 u; varying vec3 w; uniform sampler2D map,nor,dep; uniform vec3 lp,lc,rc; uniform float k,dis; uniform vec2 look; ${cells}
       void main(){
         float z=texture2D(dep,u).r; vec2 q=u-look*(z-.55)*.022;
         vec4 a=texture2D(map,q); vec3 n=normalize(texture2D(nor,q).xyz*2.-1.);
@@ -94,10 +100,48 @@ async function portrait() {
         float rim=pow(1.-clamp(n.z,0.,1.),1.6)*smoothstep(-.2,.7,-n.x*.8+n.y*.6);
         vec3 al=pow(a.rgb,vec3(1.22));
         vec3 c=al*(.045+lc*lit*2.05*k)+rc*rim*.55*(.25+.75*k);
-        float f=smoothstep(.0,.3,q.y);
-        gl_FragColor=vec4(c*mix(.15,1.,f),a.a*smoothstep(0.,.12,q.y)*smoothstep(1.,.8,q.x)*smoothstep(0.,.03,q.x));
+        float f=smoothstep(.0,.3,q.y); float gone=smoothstep(0.,.07,dis*1.08-leave(u)); c+=lc*.12*gone*(1.-gone)*4.*a.a;
+        gl_FragColor=vec4(c*mix(.15,1.,f),(1.-gone)*a.a*smoothstep(0.,.12,q.y)*smoothstep(1.,.8,q.x)*smoothstep(0.,.03,q.x));
       }`,
   }));
+}
+
+/* the portrait as points of light; they gather into the face, later stream into the first phone's screen */
+function dust(face, shot, small) {
+  const rows = small ? 165 : 230, cols = Math.round(rows * 2 / 3), n = rows * cols;
+  const A = new Float32Array(n * 3), B = new Float32Array(n * 3), R4 = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    A.set([((i % cols) + Math.random()) / cols, (Math.floor(i / cols) + Math.random()) / rows, 0], i * 3);
+    B.set([Math.random(), Math.random(), 0], i * 3);
+    R4.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(A, 3)); g.setAttribute('to', new T.BufferAttribute(B, 3)); g.setAttribute('r', new T.BufferAttribute(R4, 4));
+  const fu = face.material.uniforms;
+  const m = new T.Points(g, new T.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false,
+    uniforms: { map: fu.map, dep: fu.dep, lc: fu.lc, lp: fu.lp, shot: { value: shot }, mA: { value: new T.Matrix4() }, mB: { value: new T.Matrix4() }, dis: fu.dis, go: { value: 0 }, intro: { value: 0 }, end: { value: 0 }, px: { value: 3 }, t: { value: 0 }, scr: { value: new T.Vector3(PW - 0.125, PH - 0.125, D / 2 + 0.01) } },
+    vertexShader: `attribute vec3 to; attribute vec4 r; uniform sampler2D map,dep,shot; uniform mat4 mA,mB; uniform vec3 lc,lp,scr; uniform float dis,go,intro,end,px,t; varying vec4 vc; ${cells}
+      void main(){
+        vec2 u=position.xy; vec4 a=texture2D(map,u); float z=texture2D(dep,u).r;
+        vec3 pa=(mA*vec4((u.x-.5)*.66667,u.y-.5,z*.05,1.)).xyz, pb=(mB*vec4((to.xy-.5)*scr.xy,scr.z,1.)).xyz;
+        float lv=leave(u), out1=smoothstep(0.,.07,dis*1.08-lv);
+        float e=clamp((go*1.5-lv*.3-r.x*.2),0.,1.); e=e*e*(3.-2.*e);
+        vec3 p=mix(pa,pb,e); float mid=sin(3.14159*e);
+        float an=r.y*6.283+t*.5+e*4.;
+        p+=mid*vec3(cos(an)*(.25+r.z*1.1),.5+sin(an)*(.2+r.w*.9),.6+r.x*1.6);
+        float far=1.-intro; p+=far*far*vec3((r.x-.5)*9.,(r.y-.5)*6.,(r.z-.3)*5.);
+        p.xy+=vec2(sin(t*1.3+r.x*40.),cos(t*1.1+r.y*40.))*.012*out1;
+        float d=distance(pa,lp); vec3 lit=pow(a.rgb,vec3(1.1))*(.2+lc*1.9/(1.+d*d*.16));
+        vec3 s=texture2D(shot,to.xy).rgb;
+        vc=vec4(mix(lit,s,smoothstep(.35,.95,e))+lc*mid*.22,step(.55,a.a)*out1*smoothstep(.02,.2,u.y)*smoothstep(1.,.88,u.x)*(1.-end)*mix(.0,1.,smoothstep(0.,.35,intro)));
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+        gl_PointSize=vc.a<.01?0.:px*mix(.8+r.w*.5,1.15,e)*10./gl_Position.w;
+      }`,
+    fragmentShader: `varying vec4 vc; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vc.rgb,vc.a*smoothstep(.5,.34,d)); }`,
+  }));
+  m.frustumCulled = false; m.renderOrder = 5;
+  return m;
 }
 
 function rrect(w, h, r) {
@@ -148,12 +192,19 @@ async function start() {
     return g;
   });
 
+  const pts = dust(face, shots[0], innerWidth < 800); scene.add(pts);
+  const day = document.querySelector('.day'), lines = [...document.querySelectorAll('.say')], reel = document.querySelector('.reel'), track = reel.querySelector('.track');
+  lines.forEach((p) => { p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' '); });
+
   /* ---------- layout ---------- */
   let asp = 1, tall = false, centres = [];
   const size = () => {
     const w = innerWidth, h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false); asp = w / h; cam.aspect = asp; cam.updateProjectionMatrix(); tall = asp < 0.9;
     room.material.uniforms.asp.value = asp;
+    pts.material.uniforms.px.value = (h / (innerWidth < 800 ? 165 : 230)) * 0.98 * renderer.getPixelRatio();
+    // the gallery scrolls sideways: the section is as tall as the way the track has to travel
+    const way = track.scrollWidth - reel.clientWidth; reel.style.height = still || tall ? '' : `${h + way}px`; reel.dataset.way = way;
     centres = sections.map((s) => s.offsetTop + s.offsetHeight / 2);
     const V = H * asp;
     first.visible = last.visible = !tall; full.visible = tall;
@@ -172,7 +223,11 @@ async function start() {
   const ptr = new T.Vector2(0.35, 0.25), look = new T.Vector2(), lamp = new T.Vector3(3, 2, 2.4);
   let moved = false;
   if (fine) addEventListener('pointermove', (e) => { moved = true; ptr.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
+  const LAST = centres.length - 1;
   const index = () => {
+    // the daylight chapter slides over the stage; the scene changes behind it
+    const b = day.getBoundingClientRect();
+    if (b.top < innerHeight) return b.bottom > innerHeight ? LAST - 1 + 0.12 * (b.top < 0 ? 1 : 1 - b.top / innerHeight) : mix(LAST - 0.45, LAST, clamp(1 - b.bottom / innerHeight));
     const y = scrollY + innerHeight / 2;
     if (y <= centres[0]) return 0;
     for (let i = 1; i < centres.length; i++) if (y < centres[i]) return i - 1 + (y - centres[i - 1]) / (centres[i] - centres[i - 1]);
@@ -184,6 +239,14 @@ async function start() {
   /* -1 below the frame, 0 on stage, 1 above it; holds still around the middle */
   const stage = (i) => { const d = s - i, a = Math.abs(d); return Math.sign(d) * Math.pow(ss(0.1, 1, a), 1.1); };
 
+  const daylight = (b, vh) => {
+    lines.forEach((p) => {
+      const q = p.getBoundingClientRect(), on = still ? 1 : clamp((vh * 0.86 - q.top) / (vh * 0.5 + q.height * 0.4)), ws = p.children;
+      for (let n = 0; n < ws.length; n++) ws[n].style.opacity = (0.14 + 0.86 * clamp(on * (ws.length + 2) - n)).toFixed(2);
+    });
+    if (!still && !tall) { const q = reel.getBoundingClientRect(), way = +reel.dataset.way; track.style.transform = `translate3d(${(clamp(-q.top / Math.max(1, q.height - vh)) * way).toFixed(1)}px,0,0)`; }
+  };
+
   let slow = 0;
   function frame(now) {
     const raw = now - prev, dt = Math.min(0.05, raw / 1000); prev = now;
@@ -191,6 +254,10 @@ async function start() {
     slow = raw > 26 && raw < 400 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 45 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() * 0.8)); slow = 0; size(); }
     const t = (now - t0) / 1000;
+    const b = day.getBoundingClientRect(), vh = innerHeight;
+    document.documentElement.classList.toggle('on-day', b.top < 44 && b.bottom > 44);
+    if (b.top < vh && b.bottom > 0) daylight(b, vh);
+    if (b.top <= 0 && b.bottom >= vh) { s = index(); return; } // nothing of the stage shows
     s = still ? index() : mix(s, index(), 1 - Math.exp(-dt * 7));
     const i = clamp(Math.floor(s), 0, ROOM.length - 2), f = ss(0.25, 0.75, s - i);
     const on = still ? 1 : ss(0.35, 2.6, t); // the lamp comes up once
@@ -208,14 +275,16 @@ async function start() {
     ru.at.value.set(mix(0.12, tall ? 0 : -0.42, inWork) + look.x * 0.08, mix(0.12, tall ? 0.25 : 0.05, inWork) + look.y * 0.06);
 
     // portrait: opens the page and comes back at the end
-    const a0 = stage(0), a4 = stage(4), out = s < 2 ? a0 : a4;
+    const a0 = stage(0), a4 = stage(4), go = still ? 0 : ss(0.06, 0.94, s), out = s < 2 ? (still ? a0 : a0 * 0.16) : a4;
     const ph = tall ? H * 0.9 : H * 1.06;
     face.visible = s < 0.98 || s > 3.02;
     face.scale.setScalar(ph * (1 + Math.abs(out) * 0.12));
     const fx = s < 2 ? 0.14 : tall ? 0 : -H * asp * 0.24;
     face.position.set(fx * (tall ? 0.6 : 1), (tall ? -H * 0.045 : -H / 2 + ph / 2 - H * 0.02) + out * (out > 0 ? 1.6 : 2.4), 0);
     const fu = face.material.uniforms;
-    fu.k.value = on * (1 - Math.abs(out)) ** 2; fu.lc.value.copy(lc); fu.rc.value.copy(rc).multiplyScalar(2.2 * (1 - Math.abs(out))); fu.lp.value.copy(lamp); fu.lp.value.x = Math.max(lamp.x, -0.7); // the photo is lit from the right, so the lamp never crosses far over fu.look.value.copy(look);
+    const gather = still ? 1 : ss(0.1, 2.5, t); fu.dis.value = Math.max(still ? 0 : 1 - ss(1.5, 3, t), s < 2 && !still ? ss(0.04, 0.5, s) : 0);
+    fu.k.value = on * (1 - Math.abs(out)) ** 2; fu.lc.value.copy(lc); fu.rc.value.copy(rc).multiplyScalar(2.2 * (1 - Math.abs(out))); fu.lp.value.copy(lamp); fu.look.value.copy(look);
+    fu.lp.value.x = Math.max(lamp.x, -0.7); // the photo is lit from the right, so the lamp never crosses far over
 
     const wordUp = (m, o, x, y, k = 1) => {
       m.position.x = x + look.x * -0.07; m.position.y = y + o * 5.4 + look.y * -0.04;
@@ -225,6 +294,9 @@ async function start() {
     wordUp(first, a0, xr, ny, on); wordUp(last, a0, xl, ny, on); wordUp(full, a0, 0, ny, on);
     first.visible = last.visible = !tall && s < 1; full.visible = tall && s < 1;
     end.visible = s > 3; wordUp(end, a4, tall ? 0 : V * 0.2, tall ? H * 0.31 : H * 0.12);
+
+    const pu = pts.material.uniforms; pts.visible = !still && s < 1 && fu.dis.value > 0;
+    if (pts.visible) { face.updateMatrixWorld(); pu.mA.value.copy(face.matrixWorld); pu.go.value = go; pu.intro.value = gather; pu.end.value = ss(0.9, 1, s); pu.t.value = t; }
 
     sets.forEach((g, n) => {
       const o = stage(n + 1), vis = Math.abs(o) < 0.995; g.visible = names[n].visible = vis;
@@ -240,20 +312,28 @@ async function start() {
         const [ry, x, z, y] = turn[k];
         p.position.set(x * mix(0.2, 1, spread) * (tall ? 0.74 : 1), y, z * mix(0.4, 1, spread));
         p.rotation.set(0, ry - o * 1.5 * (k ? 0.8 : 1), 0);
-        const b = (k ? 0.34 : 0.97) * mix(0.12, 1, dim); p.userData.scr.color.setRGB(b, b, b);
+        const b = (k ? 0.34 : 0.97) * mix(0.12, 1, dim); const lit = n || k || still ? b : b * ss(0.6, 0.9, s); p.userData.scr.color.setRGB(lit, lit, lit);
         p.userData.steel.envMapIntensity = (k ? 0.9 : 1.7); p.userData.glass.envMapIntensity = k ? 0.3 : 0.7;
       });
       wordUp(names[n], o * 0.8, tall ? 0 : V * 0.27, tall ? H * 0.375 : H * [0.14, 0.13, 0.14][n], 0.95);
     });
 
-    sections.forEach((el, n) => { const d = Math.abs(s - n); el.style.setProperty('--on', (1 - ss(0.16, 0.5, d)).toFixed(3)); el.classList.toggle('live', d < 0.45); });
+    if (pts.visible) { const p = sets[0].userData.ph[0]; sets[0].updateMatrixWorld(true); pu.mB.value.copy(p.matrixWorld); }
+    sections.forEach((el, n) => { const d = Math.abs(s - n); el.style.setProperty('--on', ((1 - (n ? ss(0.16, 0.5, d) : ss(0.03, 0.16, d))) * (n === LAST - 1 ? 1 - ss(0.1, 0.45, 1 - b.top / vh) : 1)).toFixed(3)); el.classList.toggle('live', d < 0.45); });
     document.documentElement.classList.toggle('at-top', s < 0.5);
     renderer.render(scene, cam);
   }
+  // tabbing to a card brings it into view
+  track.addEventListener('focusin', (e) => {
+    if (still || tall || !e.target.matches(':focus-visible')) return;
+    reel.querySelector('.pin').scrollLeft = 0;
+    const c = e.target.parentElement, from = track.getBoundingClientRect().right - c.getBoundingClientRect().right;
+    scrollTo({ top: day.offsetTop + reel.offsetTop + Math.min(+reel.dataset.way, Math.max(0, from - innerWidth * 0.2)) });
+  });
   renderer.setAnimationLoop(frame);
   document.documentElement.classList.add('ready');
   document.addEventListener('visibilitychange', () => { renderer.setAnimationLoop(document.hidden ? null : frame); prev = performance.now(); });
   // keyboard and menu jumps land on the middle of a scene
-  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const el = document.querySelector(a.hash), y = el.offsetTop + el.offsetHeight / 2 - innerHeight / 2; scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); }));
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const el = document.querySelector(a.hash), y = el === day ? el.offsetTop : el.offsetTop + el.offsetHeight / 2 - innerHeight / 2; scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); }));
 }
 start().catch((e) => { console.error(e); document.documentElement.classList.add('ready', 'nogl'); });
