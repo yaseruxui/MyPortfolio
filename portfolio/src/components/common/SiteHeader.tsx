@@ -13,11 +13,10 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 
 // same order as the sections on the home page; "work" and "cv" are pages
 const SECTIONS = [
-  { id: "about", num: "01" },
-  { id: "work", num: "02" },
-  { id: "process", num: "03" },
-  { id: "cv", num: "04" },
-  { id: "contact", num: "05" },
+  { id: "work", num: "01" },
+  { id: "flip", num: "02" },
+  { id: "cv", num: "03" },
+  { id: "contact", num: "04" },
 ] as const;
 const PAGES: Record<string, string> = { work: "/work", cv: "/cv" };
 const SOCIAL = [
@@ -112,8 +111,23 @@ export function SiteHeader({ projectCount }: { projectCount: number }) {
         <TransitionLink href="/" className="nav__logo magnetic" aria-label="Home">
           YA<span className="dot" />
         </TransitionLink>
+        <nav className="nav__links" aria-label={t("menu")}>
+          {SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={PAGES[s.id] ?? `#${s.id}`}
+              aria-current={isCurrent(s.id) ? "page" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                goSection(s.id);
+              }}
+            >
+              {t(s.id)}
+            </a>
+          ))}
+        </nav>
         <div className="nav__end">
-          <button className="lang-toggle js-lang" type="button" onClick={switchLocale}>
+          <button className="lang-toggle js-lang" type="button" onClick={() => switchLocale()}>
             {t("lang")}
           </button>
           <button
@@ -131,7 +145,7 @@ export function SiteHeader({ projectCount }: { projectCount: number }) {
         </div>
       </header>
 
-      <div className="menu" id="menu" ref={menuRef} aria-hidden={!open} inert={!open}>
+      <div className="menu on-blue" id="menu" ref={menuRef} aria-hidden={!open} inert={!open}>
         <div className="menu__grid">
           <nav className="menu__links" aria-label={t("menu")}>
             {SECTIONS.map((s) => {

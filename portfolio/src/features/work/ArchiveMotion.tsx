@@ -15,7 +15,7 @@ export function ArchiveMotion() {
         stagger: 0.04,
       })
       .from(
-        ".work__head .label, .tabs",
+        ".tabs",
         { y: 24, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 },
         0.3,
       );

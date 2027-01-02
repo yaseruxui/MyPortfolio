@@ -10,6 +10,8 @@ import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SplitText } from "@/components/ui/SplitText";
 import { ProjectLinks } from "@/components/ui/ProjectLinks";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { TryIt } from "@/features/work/TryIt";
+import { JOURNEYS } from "@/content/journeys";
 import { CaseMotion } from "@/features/work/CaseMotion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -64,7 +66,6 @@ export default async function CasePage({
 
   const tCase = await getTranslations({ locale, namespace: "case" });
   const tType = await getTranslations({ locale, namespace: "work.type" });
-  const tCursor = await getTranslations({ locale, namespace: "cursor" });
   const tLink = await getTranslations({ locale, namespace: "links" });
 
   // lighter projects carry a one-line summary instead of a full study
@@ -83,6 +84,7 @@ export default async function CasePage({
     .filter(Boolean);
   const hasLinks = !!p.links && Object.keys(p.links).length > 0;
 
+  const journey = JOURNEYS.find((j) => j.slug === slug);
   const gallery = p.images.gallery ?? [];
   const linkLabels = Object.fromEntries(LINK_KEYS.map((k) => [k, tLink(k)]));
   const waText = tCase("ctaWa", { title: p.title });
@@ -95,7 +97,7 @@ export default async function CasePage({
       </div>
 
       <main id="case">
-        <section className="c-hero">
+        <section className="c-hero on-pink">
           <div className="c-hero__top mono">
             <TransitionLink href="/work" className="link-roll">
               <span data-text={`${back} ${tCase("back")}`}>
@@ -149,6 +151,8 @@ export default async function CasePage({
           <img src={img(p.images.cover)} alt={p.title} />
         </figure>
 
+        {journey && <TryIt journeys={[journey]} inCase />}
+
         {/* content scrolls on one side, the links + CTA stay in view on the other */}
         <div className="c-body">
           <div className="c-body__main">
@@ -185,7 +189,6 @@ export default async function CasePage({
                   className="btn btn--solid"
                   target="_blank"
                   rel="noopener"
-                  data-cursor-label={tCursor("hi")}
                 >
                   <span>{tCase("ctaBtn")}</span> <i aria-hidden="true">{isRtl ? "←" : "→"}</i>
                 </a>
@@ -196,8 +199,7 @@ export default async function CasePage({
 
         <TransitionLink
           href={`/work/${next.slug}`}
-          className="c-next"
-          data-cursor-label={tCursor("next")}
+          className="c-next on-blue"
         >
           <span className="c-next__label mono">
             {tCase("next")} · {pad(((index + 1) % total) + 1)}

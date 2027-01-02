@@ -35,8 +35,7 @@ export function Clients({ clients }: { clients: Client[] }) {
   return (
     <section className="clients" id="clients" aria-label={t("label")}>
       <div className="clients__head">
-        <span className="label mono">{t("label")}</span>
-        <p className="clients__title">{t("title")}</p>
+        <h2 className="clients__title">{t("title")}</h2>
       </div>
       <div className="clients__viewport">
         <div className="clients__track" style={{ ["--n" as string]: strip.length }}>

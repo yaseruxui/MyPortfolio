@@ -8,17 +8,15 @@ import { CV } from "@/content/cv";
 import type { Locale } from "@/types/content";
 import { img } from "@/utils/img";
 import { SITE_URL, alternatesFor } from "@/lib/site-url";
-import { Loader } from "@/components/fx/Loader";
-import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
-import { About } from "@/components/sections/About";
-import { Work } from "@/components/sections/Work";
+import { DuoHero } from "@/components/sections/DuoHero";
+import { WorkIndex } from "@/components/sections/WorkIndex";
+import { Flip } from "@/components/sections/Flip";
+import { TryIt } from "@/features/work/TryIt";
+import { JOURNEYS } from "@/content/journeys";
 import { Clients } from "@/components/sections/Clients";
-import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
-import { HomeMotion } from "@/components/sections/HomeMotion";
 import { caseStudies, getProjects } from "@/content/projects";
 import { getClients } from "@/content/clients";
 import { getTestimonials } from "@/content/testimonials";
@@ -45,6 +43,8 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "meta" });
   const [projects, clients, testimonials] = await Promise.all([getProjects(), getClients(), getTestimonials()]);
   const stories = caseStudies(projects);
+  // a journey links to its case study, so it follows that project's visibility
+  const journeys = JOURNEYS.filter((j) => projects.some((p) => p.slug === j.slug && !p.nda));
 
   const personLd = {
     "@context": "https://schema.org",
@@ -61,19 +61,16 @@ export default async function HomePage({
 
   return (
     <>
-      <Loader />
       <main id="top">
-        <Hero />
-        <Marquee />
-        <About />
-        <Work caseStudies={stories} />
+        <DuoHero />
+        <WorkIndex projects={stories} />
+        {journeys.length > 0 && <TryIt journeys={journeys} />}
+        <Flip />
         <Clients clients={clients} />
-        <Process />
         <Testimonials items={testimonials} />
         <Faq />
         <Contact />
       </main>
-      <HomeMotion />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}

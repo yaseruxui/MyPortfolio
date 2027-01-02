@@ -247,7 +247,6 @@ export function ProjectGrid({ header, projects: PROJECTS }: { header: ReactNode;
               href={href}
               className="project"
               data-type={p.type}
-              data-cursor-label={tCursor("view")}
             >
               {media}
             </TransitionLink>

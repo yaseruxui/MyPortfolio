@@ -39,7 +39,6 @@ export default async function WorkArchivePage({
           projects={projects}
           header={
             <div>
-              <span className="label mono">{t("allLabel")}</span>
               <h1 className="section-title">
                 <SplitText className="js-split" text={t("allT1")} />{" "}
                 <SplitText

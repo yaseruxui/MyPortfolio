@@ -2,7 +2,7 @@
    Case study page
    ========================================================= */
 .read-progress { position: fixed; top: 0; inset-inline: 0; height: 2px; z-index: 60; pointer-events: none; }
-.read-progress span { display: block; height: 100%; background: var(--neon); box-shadow: 0 0 12px var(--neon); transform: scaleX(0); transform-origin: left; }
+.read-progress span { display: block; height: 100%; background: var(--neon); transform: scaleX(0); transform-origin: left; }
 [dir="rtl"] .read-progress span { transform-origin: right; }
 
 /* ---------- hero ---------- */
@@ -15,7 +15,7 @@
 }
 [dir="rtl"] .c-hero__title { text-align: right; }
 .c-hero__tagline {
-  font-family: var(--f-serif); font-weight: 300; color: #c9c8c2;
+  font-family: var(--f-serif); font-weight: 300; color: var(--text);
   font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; max-width: 760px; margin-top: 16px;
 }
 html[lang="ar"] .c-hero__tagline { font-style: normal; line-height: 1.7; }
@@ -39,16 +39,16 @@ html[lang="ar"] .c-hero__tagline { font-style: normal; line-height: 1.7; }
 /* links: icon buttons sized to sit on the same baseline as the text rows */
 .c-meta__links dd { margin-top: -4px; }
 .c-meta__links .plinks { gap: 8px; }
-.c-meta__links .plink { width: 36px; height: 36px; border-radius: 11px; }
+.c-meta__links .plink { width: 36px; height: 36px; }
 .c-meta__links .plink svg { width: 16px; height: 16px; }
 
 /* ---------- images ---------- */
 .c-cover, .c-wide, .c-full { position: relative; z-index: 2; overflow: hidden; background: var(--bg-2); }
 .c-cover { height: 58svh; }
 .c-cover img, .c-wide img, .c-full img { width: 100%; height: 100%; object-fit: cover; }
-.c-cover img { filter: brightness(0.85); }
+.c-cover img { }
 .c-wide { height: 80svh; margin-top: 40px; }
-.c-wide img, .c-full img { height: 124%; margin-top: -12%; filter: brightness(0.7) saturate(0.85); }
+.c-wide img, .c-full img { height: 124%; margin-top: -12%; }
 .c-full { height: 100svh; }
 
 /* ---------- body: content + sticky links/CTA ---------- */
@@ -72,22 +72,21 @@ html[lang="ar"] .c-hero__tagline { font-style: normal; line-height: 1.7; }
 /* link icons */
 .plinks { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .plink {
-  display: grid; place-items: center; width: 44px; height: 44px;
-  border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent;
   color: var(--muted); transition: 0.35s var(--ease);
 }
 .plink svg { width: 19px; height: 19px; fill: currentColor; }
 .plink:hover {
   color: var(--bg); background: var(--neon); border-color: transparent;
-  transform: translateY(-3px); box-shadow: 0 10px 24px rgba(var(--neon-rgb), 0.3);
+  transform: translateY(-3px);
 }
 
 /* "liked this project?" */
 .c-cta {
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  padding: 24px; border-radius: 20px;
+  padding: 24px;
   border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(var(--neon-rgb), 0.07), transparent 65%), var(--bg-2);
+  background: var(--bg-2);
 }
 .c-cta__q { font-size: 19px; font-weight: 600; }
 .c-cta__txt { font-size: 13.5px; line-height: 1.7; color: var(--muted); margin-bottom: 6px; }
@@ -112,7 +111,7 @@ html[lang="ar"] .c-overview { line-height: 1.65; font-weight: 500; font-size: cl
 .c-overview .wd { opacity: 0.14; }
 
 .c-challenge { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; }
-.c-lead { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.55; color: #c9c8c2; }
+.c-lead { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.55; color: var(--text); }
 html[lang="ar"] .c-lead { line-height: 1.9; }
 .c-sub { color: var(--neon); margin-bottom: 22px; }
 .c-goals li {
@@ -127,12 +126,12 @@ html[lang="ar"] .c-lead { line-height: 1.9; }
 .c-steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .c-steps__line {
   position: absolute; top: 5px; inset-inline: 0; height: 1px;
-  background: linear-gradient(to var(--to, right), var(--neon), rgba(var(--neon-rgb), 0.1));
+  background: var(--neon);
   transform-origin: left;
 }
 [dir="rtl"] .c-steps__line { --to: left; transform-origin: right; }
 .c-step { position: relative; padding-top: 36px; }
-.c-step__dot { position: absolute; top: 0; inset-inline-start: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--neon); box-shadow: 0 0 12px rgba(var(--neon-rgb), 0.6); }
+.c-step__dot { position: absolute; top: 0; inset-inline-start: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--neon); }
 .c-step__num { color: var(--muted); display: block; margin-bottom: 14px; }
 .c-step h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 12px; }
 .c-step p { color: var(--muted); font-size: 15px; line-height: 1.65; }
@@ -157,7 +156,7 @@ html[lang="ar"] .c-step p { line-height: 1.9; }
 .c-feature p { color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 440px; }
 html[lang="ar"] .c-feature p { line-height: 1.9; }
 .c-solution__media { display: flex; flex-direction: column; gap: 40px; }
-.c-shot { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); }
+.c-shot { aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
 .c-shot img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- results ---------- */
@@ -166,7 +165,7 @@ html[lang="ar"] .c-feature p { line-height: 1.9; }
 .c-metric strong {
   display: flex; align-items: baseline; gap: 4px;
   font-family: var(--f-display); font-size: clamp(56px, 7vw, 120px); font-weight: 700; letter-spacing: -0.05em; line-height: 1;
-  color: var(--neon); text-shadow: 0 0 40px rgba(var(--neon-rgb), 0.3);
+  color: var(--neon);
 }
 [dir="rtl"] .c-metric strong { justify-content: flex-end; }
 .c-metric strong em { font-style: normal; font-size: 0.45em; }
@@ -191,10 +190,10 @@ html[lang="ar"] .c-quote p { line-height: 1.7; }
 .c-next:hover .c-next__title { color: var(--neon); }
 .c-next__img {
   position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none;
-  width: clamp(220px, 26vw, 420px); aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+  width: clamp(220px, 26vw, 420px); aspect-ratio: 16 / 9; overflow: hidden;
   opacity: 0; scale: 1; transform: scale(0.8);
 }
-.c-next__img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); }
+.c-next__img img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
@@ -218,10 +217,6 @@ html[lang="ar"] .c-quote p { line-height: 1.7; }
 .c-gallery { position: relative; z-index: 2; padding: 40px var(--gutter) 60px; }
 .c-gallery__label { display: block; margin-bottom: 40px; }
 .c-gallery .c-shot {
-  aspect-ratio: auto; width: 100%; max-width: 1100px; margin: 0 auto 28px;
-  border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2);
+  aspect-ratio: auto; width: 100%; max-width: 1100px; margin: 0 auto 28px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2);
 }
 .c-gallery .c-shot img { width: 100%; height: auto; object-fit: cover; display: block; }
-
-/* the old full-width "view on Behance" block and the store buttons are gone —
-   outward links now live as icons in the sticky aside (.c-aside__links). */
